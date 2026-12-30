@@ -1,0 +1,18 @@
+# Archivos temporales del sistema y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+
+# Capturas y exportaciones locales
+*.png
+*.jpg
+*.jpeg
+*.pdf
+!docs/**/*.png
+!assets/icons/*.png
+
+# Capturas originales de trabajo (no se publican)
+fondos e imagenes para fondear/

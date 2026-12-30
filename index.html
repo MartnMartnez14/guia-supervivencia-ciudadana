@@ -1,0 +1,2256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de supervivencia ciudadana en una crisis · Web interactiva</title>
+<meta name="description" content="Consejos interactivos de supervivencia para civiles en una crisis social o digital, basados en una guía ciudadana anónima de 2011 y una capa de ciberseguridad ciudadana con fuentes oficiales (CISA, NIST, ENISA, OWASP): preparación, seguridad, emergencias en la calle, phishing, IA, apocalipsis cibernético, checklists y quiz.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fffafd">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Guía en crisis">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<script>
+/* Aplica el tema guardado antes de pintar para evitar destellos */
+(function(){
+  try{
+    var t = localStorage.getItem('anon-theme');
+    if (t !== 'dark' && t !== 'light') {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+  }catch(e){}
+})();
+</script>
+<style>
+/* ============================================================
+   Base y variables
+   ============================================================ */
+:root{
+  --ink:#352b5e;
+  --ink-soft:#655a8c;
+  --accent:#7a5fc7;
+  --glass:rgba(255,255,255,.68);
+  --glass-strong:rgba(255,255,255,.86);
+  --stroke:rgba(255,255,255,.9);
+  --radius:24px;
+  --shadow:0 18px 44px rgba(120,100,200,.16);
+  --shadow-hover:0 24px 54px rgba(120,100,200,.26);
+  --font:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--font);
+  color:var(--ink);
+  line-height:1.6;
+  min-height:100vh;
+  overflow-x:hidden;
+  background:
+    radial-gradient(1200px 800px at 8% 0%, #ffe1f0 0%, transparent 60%),
+    radial-gradient(1000px 700px at 92% 8%, #dcecff 0%, transparent 55%),
+    radial-gradient(900px 720px at 15% 92%, #e7dfff 0%, transparent 55%),
+    radial-gradient(820px 620px at 92% 86%, #d5f9ea 0%, transparent 60%),
+    linear-gradient(180deg,#fffafd 0%, #f3f7ff 100%);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{line-height:1.15;margin:0 0 .45rem;letter-spacing:-.01em}
+p{margin:.45rem 0}
+ul{margin:.35rem 0 .2rem;padding-left:1.15rem}
+li{margin:.28rem 0}
+a{color:inherit}
+[hidden]{display:none !important}
+:focus-visible{outline:3px solid #8b6ff0;outline-offset:3px;border-radius:10px}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:.6rem 1rem;border-radius:0 0 12px 0;z-index:200;font-weight:700}
+.skip:focus{left:0}
+
+/* ============================================================
+   Fondo decorativo
+   ============================================================ */
+.blob{position:fixed;border-radius:50%;filter:blur(72px);opacity:.55;z-index:-2;pointer-events:none;animation:float 18s ease-in-out infinite alternate}
+.blob.b1{width:420px;height:420px;background:#ffc2e2;top:-130px;left:-110px}
+.blob.b2{width:380px;height:380px;background:#bfe3ff;top:8%;right:-150px;animation-delay:-6s}
+.blob.b3{width:470px;height:470px;background:#d9c9ff;bottom:-170px;left:18%;animation-delay:-11s}
+.blob.b4{width:330px;height:330px;background:#c4f5de;bottom:4%;right:6%;animation-delay:-3s}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(rgba(120,100,200,.07) 1px, transparent 1px);
+  background-size:22px 22px}
+
+/* ============================================================
+   Navegación
+   ============================================================ */
+.topnav{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.55);
+  border-bottom:1px solid rgba(255,255,255,.85);
+  backdrop-filter:blur(18px) saturate(150%);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);
+}
+.nav-inner{max-width:1160px;margin:0 auto;padding:.6rem 1rem;display:flex;align-items:center;gap:.6rem}
+.brand{display:flex;align-items:center;gap:.55rem;font-weight:800;text-decoration:none;letter-spacing:.01em;white-space:nowrap}
+.brand-dot{width:22px;height:22px;border-radius:50%;background:conic-gradient(from 0deg,#ffb3d9,#c6b2ff,#9fdcff,#a6f2d0,#ffe39a,#ffb3d9);animation:spin 6s linear infinite;box-shadow:0 0 14px rgba(190,160,255,.7);flex:0 0 auto}
+.nav-links{display:flex;gap:.1rem;overflow-x:auto;scrollbar-width:none;flex:1;padding:.15rem}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{text-decoration:none;font-size:.88rem;font-weight:600;color:var(--ink-soft);padding:.4rem .5rem;border-radius:999px;white-space:nowrap;transition:background .25s,color .25s}
+.nav-links a:hover{background:rgba(255,255,255,.8);color:var(--ink)}
+.nav-links a.active{color:var(--ink);background:linear-gradient(120deg,rgba(255,194,226,.6),rgba(205,188,255,.6),rgba(174,227,255,.6));box-shadow:inset 0 0 0 1px rgba(255,255,255,.85)}
+.motion-btn{font:inherit;font-size:.78rem;font-weight:800;padding:.42rem .75rem;border-radius:999px;border:1px solid rgba(255,255,255,.95);background:rgba(255,255,255,.65);color:var(--ink-soft);cursor:pointer;white-space:nowrap;transition:all .2s}
+.motion-btn:hover{color:var(--ink);background:#fff;transform:translateY(-1px)}
+
+/* ============================================================
+   Tipografía especial
+   ============================================================ */
+.holo-text{
+  background:linear-gradient(100deg,#ff8fc9,#b08cff,#6fd0ff,#7deabf,#ffd47a,#ff9aa8,#ff8fc9);
+  background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:sheen 9s linear infinite;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.45rem;
+  font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.14em;
+  color:var(--accent);background:rgba(255,255,255,.65);
+  border:1px solid rgba(255,255,255,.95);padding:.3rem .7rem;border-radius:999px;margin-bottom:.6rem;
+}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:conic-gradient(from 0deg,#ff9ed2,#9fdcff,#a6f2d0,#ffe39a,#ff9ed2);animation:spin 4s linear infinite}
+.lead{color:var(--ink-soft);max-width:72ch;font-size:1.02rem}
+
+/* ============================================================
+   Layout
+   ============================================================ */
+.wrap{max-width:1160px;margin:0 auto;padding:0 1.1rem}
+section{padding:3.2rem 0 .6rem;scroll-margin-top:86px}
+.sec-head{margin-bottom:1.2rem}
+.sec-title{font-size:clamp(1.7rem,3.4vw,2.4rem)}
+
+/* ============================================================
+   Marco holográfico con borde animado
+   ============================================================ */
+.holo-frame{
+  position:relative;padding:2px;border-radius:var(--radius);overflow:hidden;isolation:isolate;
+  background:rgba(255,255,255,.3);box-shadow:var(--shadow);height:100%;
+  transition:transform .3s ease, box-shadow .3s ease;
+}
+.holo-frame::before{
+  content:"";position:absolute;inset:-45%;z-index:0;
+  background:conic-gradient(from 0deg,#ffb3d9,#c6b2ff,#9fdcff,#a6f2d0,#ffe39a,#ffb9a3,#ffb3d9);
+  animation:spin 7s linear infinite;
+}
+.holo-frame:nth-child(3n+2)::before{animation-duration:9.5s;animation-direction:reverse}
+.holo-frame:nth-child(3n)::before{animation-duration:11s}
+.holo-frame:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+.holo-frame > .inner{
+  position:relative;z-index:1;border-radius:calc(var(--radius) - 2px);
+  background:var(--glass);height:100%;padding:1.15rem 1.2rem;
+  display:flex;flex-direction:column;gap:.3rem;overflow:hidden;
+}
+.holo-frame > .inner::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.62),rgba(255,255,255,0) 60%);
+  opacity:0;transition:opacity .35s;
+}
+.holo-frame:hover > .inner::after{opacity:1}
+.holo-frame h3{font-size:1.06rem}
+.holo-frame p,.holo-frame li{font-size:.94rem}
+.holo-frame .num{
+  display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 .4rem;border-radius:999px;
+  font-size:.8rem;font-weight:800;color:#fff;flex:0 0 auto;
+  background:linear-gradient(135deg,#ff9ed2,#b08cff 45%,#6fd0ff);
+  box-shadow:0 4px 12px rgba(150,120,240,.35);
+}
+.card-title{display:flex;align-items:center;gap:.55rem}
+
+/* ============================================================
+   Grillas y tarjetas simples
+   ============================================================ */
+.grid{display:grid;gap:1.05rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.tight{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.note{font-size:.86rem;color:var(--ink-soft);background:rgba(255,255,255,.55);border-radius:14px;padding:.6rem .75rem;border:1px dashed rgba(160,140,230,.45)}
+.banner{
+  margin-top:1.1rem;border-radius:20px;padding:.95rem 1.15rem;
+  background:linear-gradient(120deg,rgba(255,214,232,.65),rgba(214,236,255,.65),rgba(214,245,232,.65));
+  border:1px solid rgba(255,255,255,.95);box-shadow:0 12px 30px rgba(150,130,220,.14);
+  font-size:.94rem;
+}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.5rem}
+.tag{font-size:.74rem;font-weight:700;padding:.22rem .62rem;border-radius:999px;background:linear-gradient(120deg,rgba(255,194,226,.62),rgba(205,188,255,.55));border:1px solid rgba(255,255,255,.85)}
+.tag:nth-child(2n){background:linear-gradient(120deg,rgba(174,227,255,.62),rgba(174,242,214,.55))}
+.tag:nth-child(3n){background:linear-gradient(120deg,rgba(255,233,166,.62),rgba(255,201,176,.55))}
+
+/* ============================================================
+   Botones
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  font:inherit;font-size:.95rem;font-weight:800;text-decoration:none;cursor:pointer;
+  padding:.72rem 1.2rem;border-radius:999px;border:1px solid rgba(255,255,255,.95);
+  color:#2f2456;background:linear-gradient(120deg,#ffc2e2,#cdbcff,#aee3ff,#aef2d6);
+  box-shadow:0 10px 26px rgba(170,150,240,.35);
+  transition:transform .2s, box-shadow .2s;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(170,150,240,.45)}
+.btn.ghost{background:rgba(255,255,255,.65);box-shadow:0 8px 20px rgba(170,150,240,.18)}
+.mini-btn{
+  font:inherit;font-size:.78rem;font-weight:800;cursor:pointer;
+  padding:.38rem .75rem;border-radius:999px;border:1px solid rgba(255,255,255,.95);
+  background:rgba(255,255,255,.65);color:var(--ink-soft);transition:all .2s;align-self:flex-start;
+}
+.mini-btn:hover{color:var(--ink);background:#fff;transform:translateY(-1px)}
+
+/* ============================================================
+   Hero
+   ============================================================ */
+.hero{
+  max-width:1160px;margin:0 auto;padding:3.2rem 1.1rem 1.2rem;
+  display:grid;grid-template-columns:1.15fr .85fr;gap:2.2rem;align-items:center;
+}
+.hero h1{font-size:clamp(2.1rem,5vw,3.5rem);font-weight:900;letter-spacing:-.02em}
+.hero .lead{font-size:1.08rem}
+.hero-cta{display:flex;gap:.7rem;flex-wrap:wrap;margin:1.15rem 0 .95rem}
+.search-box{
+  display:flex;align-items:center;gap:.55rem;max-width:540px;
+  padding:.55rem .95rem;border-radius:999px;
+  background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.98);
+  box-shadow:0 8px 24px rgba(150,130,220,.15);
+}
+.search-box input{border:0;background:transparent;outline:none;font:inherit;font-size:.95rem;color:var(--ink);flex:1;min-width:0}
+.search-box input::placeholder{color:#9a8fbd}
+.search-meta{font-size:.8rem;font-weight:800;color:var(--accent);white-space:nowrap}
+.search-empty{margin:.8rem 0 0;padding:.8rem 1rem;border-radius:16px;background:rgba(255,255,255,.7);border:1px dashed #c6b2ff;color:var(--ink-soft);font-weight:600;font-size:.92rem}
+.hero-art{max-width:400px;width:100%;justify-self:end}
+.hero-art .inner{align-items:center;text-align:center;padding:1.4rem 1.2rem}
+.disc-wrap{position:relative;display:grid;place-items:center;width:min(220px,72%);aspect-ratio:1;margin:.2rem auto .8rem}
+.holo-disc{
+  position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 0deg,#ffb3d9,#c6b2ff,#9fdcff,#a6f2d0,#ffe39a,#ffb9a3,#ffb3d9);
+  animation:spin 9s linear infinite;
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 20px),#000 calc(100% - 19px));
+          mask:radial-gradient(farthest-side,transparent calc(100% - 20px),#000 calc(100% - 19px));
+  filter:drop-shadow(0 0 16px rgba(180,150,255,.55));
+}
+.disc-core{
+  width:64%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;
+  font-size:.78rem;font-weight:800;letter-spacing:.1em;color:var(--ink-soft);
+  background:radial-gradient(circle at 30% 25%,#fff,rgba(255,255,255,.45));
+  box-shadow:inset 0 0 0 1px #fff, 0 10px 30px rgba(160,140,230,.25);
+}
+
+/* ============================================================
+   Acordeón (details)
+   ============================================================ */
+details.acc{
+  border-radius:20px;background:var(--glass);border:1px solid rgba(255,255,255,.9);
+  box-shadow:var(--shadow);margin-top:1.05rem;overflow:hidden;
+}
+details.acc summary{
+  cursor:pointer;list-style:none;padding:1rem 1.2rem;font-weight:800;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary::after{
+  content:"+";flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+  color:#fff;font-weight:800;font-size:1.05rem;
+  background:linear-gradient(135deg,#ff9ed2,#b08cff 45%,#6fd0ff);
+  box-shadow:0 4px 12px rgba(150,120,240,.35);
+  transition:transform .3s ease;
+}
+details.acc[open] summary::after{transform:rotate(45deg)}
+.acc-body{padding:0 1.2rem 1.2rem;display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.acc-col{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);border-radius:16px;padding:.85rem 1rem}
+.acc-col h4{margin:0 0 .25rem;font-size:.98rem}
+.acc-col li{font-size:.9rem}
+
+/* ============================================================
+   Pestañas
+   ============================================================ */
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:1.25rem 0 .95rem}
+.tab{
+  font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;
+  border-radius:999px;padding:.55rem 1rem;border:1px solid rgba(255,255,255,.95);
+  background:rgba(255,255,255,.55);color:var(--ink-soft);transition:all .25s;
+}
+.tab:hover{color:var(--ink);background:rgba(255,255,255,.88)}
+.tab[aria-selected="true"]{
+  color:var(--ink);
+  background:linear-gradient(120deg,#ffd3ea,#dcd2ff,#cdeaff,#d1f7e6);
+  box-shadow:0 6px 18px rgba(160,140,230,.25), inset 0 0 0 1px #fff;
+  transform:translateY(-1px);
+}
+.tab-panel.holo-frame{margin-top:0}
+.tab-panel .inner{padding:1.3rem 1.25rem}
+.tips{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(255px,1fr))}
+.tip{background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.95);border-radius:16px;padding:.9rem 1rem;border-left:4px solid rgba(198,178,255,.85)}
+.tip:nth-child(2n){border-left-color:rgba(255,179,217,.9)}
+.tip:nth-child(3n){border-left-color:rgba(159,220,255,.95)}
+.tip h4{margin:0 0 .25rem;font-size:.98rem}
+.tip p,.tip li{font-size:.92rem}
+.tip .quote{font-style:italic;color:var(--ink-soft)}
+
+/* ============================================================
+   Checklists
+   ============================================================ */
+#checklistGrid{display:grid;gap:1.05rem;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));margin-top:1.15rem}
+.check-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.check-head h3{margin:0;font-size:1.06rem}
+.check-count{font-size:.8rem;font-weight:800;color:var(--accent);white-space:nowrap}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.75);box-shadow:inset 0 1px 3px rgba(120,100,200,.18);overflow:hidden;margin:.45rem 0 .55rem}
+.bar > i{
+  display:block;height:100%;width:0%;border-radius:99px;
+  background:linear-gradient(90deg,#ffb3d9,#c6b2ff,#9fdcff,#a6f2d0,#ffb3d9);
+  background-size:300% 100%;animation:sheen 5s linear infinite;
+  transition:width .35s ease;
+}
+.checks{display:flex;flex-direction:column;gap:.12rem;max-height:330px;overflow:auto;padding-right:.2rem}
+.check{position:relative;display:flex;gap:.6rem;align-items:flex-start;padding:.36rem .45rem;border-radius:12px;cursor:pointer;font-size:.9rem;transition:background .2s}
+.check:hover{background:rgba(255,255,255,.6)}
+.check input{position:absolute;opacity:0;width:1px;height:1px}
+.check .box{
+  flex:0 0 18px;width:18px;height:18px;margin-top:.18rem;border-radius:6px;
+  border:2px solid #bfaeea;background:rgba(255,255,255,.8);
+  display:grid;place-items:center;transition:all .2s;
+}
+.check .box::after{content:"";width:9px;height:5px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg) scale(0);transition:transform .2s}
+.check input:checked + .box{background:linear-gradient(135deg,#c6a8ff,#8fd3ff);border-color:transparent;box-shadow:0 4px 12px rgba(150,120,240,.35)}
+.check input:checked + .box::after{transform:rotate(-45deg) scale(1)}
+.check input:checked ~ .txt{color:var(--ink-soft);text-decoration:line-through;text-decoration-color:rgba(150,120,240,.45)}
+.check input:focus-visible + .box{outline:3px solid #8b6ff0;outline-offset:2px}
+#checkTotal{display:inline-flex;align-items:center;font-size:.82rem;font-weight:800;color:var(--accent);background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.95);padding:.3rem .75rem;border-radius:999px;margin-top:.5rem}
+
+/* ============================================================
+   Quiz
+   ============================================================ */
+.quiz-frame{margin-top:1.15rem}
+.quiz-frame .inner{padding:1.35rem 1.3rem}
+.q{border:0;margin:0 0 1.05rem;padding:0}
+.q legend{font-weight:800;margin-bottom:.45rem;font-size:.98rem;display:flex;gap:.55rem;align-items:flex-start}
+.qnum{flex:0 0 auto;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:.76rem;font-weight:800;color:#fff;background:linear-gradient(135deg,#ff9ed2,#b08cff 45%,#6fd0ff);margin-top:.05rem}
+.opts{display:grid;gap:.4rem;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.opt{display:flex;gap:.5rem;align-items:center;padding:.55rem .75rem;border-radius:14px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.95);cursor:pointer;font-size:.91rem;transition:all .2s}
+.opt:hover{background:#fff}
+.opt input{accent-color:#9a7bf0;flex:0 0 auto}
+.opt.right{background:linear-gradient(120deg,#d6f7e8,#c9f1ff);border-color:#9fe3c4}
+.opt.wrong{background:linear-gradient(120deg,#ffe0ea,#ffe9d6);border-color:#ffb3c9}
+.why{margin:.5rem 0 0;font-size:.88rem;color:var(--ink-soft);background:rgba(255,255,255,.6);padding:.55rem .75rem;border-radius:12px;border-left:3px solid #c6b2ff}
+.quiz-actions{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center;margin-top:.4rem}
+.quiz-result{font-weight:800}
+
+/* ============================================================
+   Pie y utilidades
+   ============================================================ */
+.searchable.is-filtered{display:none !important}
+/* Fuentes oficiales de la capa de ciberseguridad */
+.src{margin-top:auto;padding-top:.6rem;border-top:1px dashed rgba(160,140,230,.45);font-size:.78rem;line-height:1.45;color:var(--ink-soft);display:flex;flex-wrap:wrap;align-items:center;gap:.3rem}
+.src a{color:var(--accent);font-weight:700;text-underline-offset:2px}
+.src a:hover{color:var(--ink)}
+.badge-oficial{display:inline-block;font-size:.64rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;padding:.16rem .5rem;border-radius:999px;background:linear-gradient(120deg,#c9f1ff,#c4f5de);border:1px solid rgba(255,255,255,.95);color:#21525c;white-space:nowrap}
+.badge-oficial.exp{background:linear-gradient(120deg,#ffe9c2,#ffd6e2);color:#6a3d52}
+.fuentes-list{list-style:none;padding:0;margin:.6rem 0 0;display:grid;gap:.45rem}
+.fuentes-list li{font-size:.9rem;padding:.5rem .7rem;border-radius:12px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9)}
+.fuentes-list a{word-break:break-word}
+.footer-card h3{font-size:1.05rem;margin-bottom:.35rem}
+footer{padding:2.6rem 0 3rem;color:var(--ink-soft);font-size:.9rem}
+.footer-card{border-radius:var(--radius);background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.95);box-shadow:var(--shadow);padding:1.3rem 1.4rem}
+.footer-card h3{color:var(--ink)}
+.footer-card a{color:var(--accent)}
+.divider{height:2px;border-radius:2px;margin:1rem 0;background:linear-gradient(90deg,transparent,#ffb3d9,#c6b2ff,#9fdcff,#a6f2d0,#ffe39a,transparent)}
+#toTop{
+  position:fixed;right:1.1rem;bottom:1.1rem;z-index:70;width:46px;height:46px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.95);cursor:pointer;font-size:1.1rem;font-weight:800;color:var(--ink);
+  background:linear-gradient(135deg,#ffc2e2,#cdbcff,#aee3ff);box-shadow:0 10px 24px rgba(150,130,220,.35);
+  opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .25s,transform .25s;
+}
+#toTop.show{opacity:1;pointer-events:auto;transform:none}
+
+/* ============================================================
+   Animaciones
+   ============================================================ */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sheen{from{background-position:0% 50%}to{background-position:300% 50%}}
+@keyframes float{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(40px,-30px,0) scale(1.12)}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* Modo sin movimiento (botón o preferencia del sistema) */
+html.no-motion .holo-frame::before,
+html.no-motion .holo-text,
+html.no-motion .blob,
+html.no-motion .holo-disc,
+html.no-motion .brand-dot,
+html.no-motion .bar > i,
+html.no-motion .eyebrow::before{animation:none !important}
+html.no-motion .reveal{opacity:1;transform:none;transition:none}
+html.no-motion{scroll-behavior:auto}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  .reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 920px){
+  .hero{grid-template-columns:1fr;padding-top:2.2rem;gap:1.4rem}
+  .hero-art{justify-self:center;max-width:360px}
+}
+@media (max-width: 1360px){
+  .brand-long{display:none}
+}
+@media (max-width: 680px){
+  .nav-inner{flex-wrap:wrap;row-gap:.35rem}
+  .nav-links{order:3;flex-basis:100%}
+  section{padding-top:2.4rem}
+  .holo-frame > .inner{padding:1rem 1rem}
+}
+
+/* ============================================================
+   Imágenes de fondo por sección (decorativas, no afectan la lectura)
+   ============================================================ */
+.has-bg{position:relative;isolation:isolate}
+.has-bg > .wrap{position:relative;z-index:1}
+.has-bg > .bg{
+  position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-repeat:no-repeat;background-size:cover;
+  opacity:.10;filter:saturate(.85);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 84%,transparent 100%);
+          mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 84%,transparent 100%);
+}
+#senales > .bg-crisis{background-image:url("assets/fondos/crisis-mapa.webp");background-position:center 35%;opacity:.10}
+#ciberseguridad > .bg-rostro{background-image:url("assets/fondos/terminator-rostro.webp");background-position:right 25%;background-size:min(520px,50%) auto;opacity:.08;filter:grayscale(.2);
+  -webkit-mask-image:radial-gradient(closest-side,#000 25%,transparent 100%);
+          mask-image:radial-gradient(closest-side,#000 25%,transparent 100%);}
+#ciberapocalipsis > .bg-matrix{background-image:url("assets/fondos/matrix-codigo.webp");background-position:right top;background-size:auto 100%;opacity:.10}
+
+#principios > .bg-cadenas{background-image:url("assets/fondos/romper-cadenas.webp");background-position:center 20%;opacity:.035}
+
+/* ============================================================
+   Bloque terminal: apocalipsis cibernético
+   ============================================================ */
+.cyber-hero{
+  position:relative;isolation:isolate;overflow:hidden;border-radius:var(--radius);
+  margin:0 0 1.1rem;border:1px solid rgba(125,255,176,.28);
+  background:#070a0f;box-shadow:0 18px 44px rgba(10,15,25,.35);
+}
+.cyber-hero-bg{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    linear-gradient(90deg,#070a0f 0%,#070a0f 44%,rgba(7,10,15,.55) 70%,rgba(7,10,15,.35) 100%),
+    url("assets/fondos/terminator-ejercito.webp") right center/auto 100% no-repeat,
+    #070a0f;
+}
+.cyber-hero-bg::after{
+  content:"";position:absolute;inset:0;opacity:.28;
+  background:repeating-linear-gradient(180deg,rgba(125,255,176,.10) 0 1px,transparent 1px 4px);
+}
+.cyber-hero-inner{position:relative;z-index:1;padding:1.35rem 1.45rem;max-width:64ch;color:#d8ffe6;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.cyber-tag{margin:0 0 .55rem;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#7dffb0}
+.cyber-readout{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+.cyber-readout li{display:flex;flex-wrap:wrap;gap:.4rem .8rem;justify-content:space-between;align-items:baseline;padding:.36rem 0;border-bottom:1px dashed rgba(125,255,176,.2);font-size:.88rem}
+.cyber-readout b{font-weight:800;white-space:nowrap}
+.cyber-readout .ok{color:#7dffb0}
+.cyber-readout .warn{color:#ffd166}
+.cyber-src{margin:.65rem 0 0;font-size:.72rem;line-height:1.5;color:#9fb5a6}
+@media (max-width:680px){
+  .cyber-hero-bg{background:
+    linear-gradient(180deg,rgba(7,10,15,.86) 0%,rgba(7,10,15,.72) 60%,rgba(7,10,15,.9) 100%),
+    url("assets/fondos/terminator-ejercito.webp") center 20%/cover no-repeat,
+    #070a0f}
+  .cyber-hero-inner{padding:1.1rem 1rem}
+}
+
+/* Citas de expertos */
+.quotes{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:1.05rem}
+.quote-card{margin:0;padding:1rem 1.05rem;border-radius:18px;background:var(--glass);border:1px solid rgba(255,255,255,.9);box-shadow:var(--shadow)}
+.quote-card p{margin:0 0 .5rem;font-size:.95rem;font-style:italic}
+.quote-card footer{padding:0;font-size:.78rem;line-height:1.5;color:var(--ink-soft)}
+.quote-card cite{font-style:normal;font-weight:700;color:var(--ink)}
+
+/* ============================================================
+   Tiempo libre: diario y hobbies
+   ============================================================ */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.diary .note{margin:.2rem 0 .6rem}
+.diary-input{width:100%;font:inherit;font-size:.95rem;color:var(--ink);background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.95);border-radius:16px;padding:.75rem .9rem;resize:vertical;min-height:120px;box-shadow:inset 0 1px 3px rgba(120,100,200,.12)}
+.diary-input:focus{outline:3px solid #8b6ff0;outline-offset:2px}
+.diary-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.6rem}
+.diary-status{font-size:.82rem;font-weight:700;color:var(--accent)}
+.diary-prompt{margin:.6rem 0 0;padding:.6rem .8rem;border-radius:12px;background:rgba(255,255,255,.6);border-left:3px solid #c6b2ff;font-size:.9rem;color:var(--ink-soft)}
+.diary-list{list-style:none;padding:0;margin:.6rem 0 0;display:grid;gap:.55rem;max-height:340px;overflow:auto}
+.diary-entry{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);border-radius:14px;padding:.6rem .75rem}
+.diary-meta{margin:0 0 .2rem;font-size:.74rem;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+.diary-text{margin:0 0 .4rem;white-space:pre-wrap;font-size:.92rem}
+.subhead{font-size:1.2rem;margin:1.5rem 0 .6rem}
+
+/* Offline e instalación */
+.offline-steps{margin:.5rem 0 .2rem;padding-left:1.2rem}
+.offline-steps li{font-size:.9rem;margin:.3rem 0}
+.offline-steps code{background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.95);border-radius:6px;padding:.05rem .3rem;font-size:.85em}
+.offline-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.7rem}
+
+/* ============================================================
+   Modo noche
+   ============================================================ */
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --ink:#ece7ff;
+  --ink-soft:#b9b0dc;
+  --accent:#c3b2ff;
+  --glass:rgba(24,21,44,.72);
+  --glass-strong:rgba(28,24,52,.9);
+  --stroke:rgba(255,255,255,.14);
+  --shadow:0 18px 44px rgba(0,0,0,.5);
+  --shadow-hover:0 24px 54px rgba(0,0,0,.65);
+}
+html[data-theme="dark"] body{
+  background:
+    radial-gradient(1200px 800px at 8% 0%, #2a1736 0%, transparent 60%),
+    radial-gradient(1000px 700px at 92% 8%, #10203a 0%, transparent 55%),
+    radial-gradient(900px 720px at 15% 92%, #241a45 0%, transparent 55%),
+    radial-gradient(820px 620px at 92% 86%, #0f2a26 0%, transparent 60%),
+    linear-gradient(180deg,#100e1c 0%, #0b0c16 100%);
+  background-attachment:fixed;
+  color:var(--ink);
+}
+html[data-theme="dark"] .blob{opacity:.28}
+html[data-theme="dark"] .grain{background-image:radial-gradient(rgba(200,180,255,.06) 1px, transparent 1px)}
+html[data-theme="dark"] .topnav{background:rgba(14,12,26,.72);border-bottom-color:rgba(255,255,255,.08)}
+html[data-theme="dark"] .brand{color:var(--ink)}
+html[data-theme="dark"] .nav-links a{color:var(--ink-soft)}
+html[data-theme="dark"] .nav-links a:hover{background:rgba(255,255,255,.08);color:var(--ink)}
+html[data-theme="dark"] .nav-links a.active{color:var(--ink);background:linear-gradient(120deg,rgba(255,158,210,.18),rgba(176,140,255,.22),rgba(111,208,255,.18));box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+html[data-theme="dark"] .motion-btn,
+html[data-theme="dark"] .mini-btn{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:var(--ink-soft)}
+html[data-theme="dark"] .motion-btn:hover,
+html[data-theme="dark"] .mini-btn:hover{background:rgba(255,255,255,.14);color:var(--ink)}
+html[data-theme="dark"] .eyebrow{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:var(--accent)}
+html[data-theme="dark"] .skip{background:#1a1730;color:var(--ink)}
+html[data-theme="dark"] .holo-frame{background:rgba(255,255,255,.06)}
+html[data-theme="dark"] .holo-frame > .inner::after{background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.14),rgba(255,255,255,0) 60%)}
+html[data-theme="dark"] .disc-core{background:radial-gradient(circle at 30% 25%,#2a2547,rgba(20,17,38,.6));box-shadow:inset 0 0 0 1px rgba(255,255,255,.15),0 10px 30px rgba(0,0,0,.4)}
+html[data-theme="dark"] .search-box{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+html[data-theme="dark"] .search-box input::placeholder{color:#8f86b5}
+html[data-theme="dark"] .search-empty{background:rgba(255,255,255,.06);border-color:rgba(180,160,255,.35)}
+html[data-theme="dark"] .banner{background:linear-gradient(120deg,rgba(255,158,210,.12),rgba(111,208,255,.12),rgba(125,234,191,.12));border-color:rgba(255,255,255,.14);box-shadow:0 12px 30px rgba(0,0,0,.25)}
+html[data-theme="dark"] .note{background:rgba(255,255,255,.05);border-color:rgba(180,160,255,.3)}
+html[data-theme="dark"] .tag{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.16);color:var(--ink)}
+html[data-theme="dark"] .btn.ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:var(--ink)}
+html[data-theme="dark"] details.acc{border-color:rgba(255,255,255,.14)}
+html[data-theme="dark"] .acc-col{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}
+html[data-theme="dark"] .tab{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.15);color:var(--ink-soft)}
+html[data-theme="dark"] .tab:hover{background:rgba(255,255,255,.14);color:var(--ink)}
+html[data-theme="dark"] .tab[aria-selected="true"]{color:#2a2150;background:linear-gradient(120deg,#ffd3ea,#dcd2ff,#cdeaff,#d1f7e6);box-shadow:0 6px 18px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.6)}
+html[data-theme="dark"] .tip{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}
+html[data-theme="dark"] .bar{background:rgba(255,255,255,.1);box-shadow:inset 0 1px 3px rgba(0,0,0,.4)}
+html[data-theme="dark"] .check:hover{background:rgba(255,255,255,.07)}
+html[data-theme="dark"] .check .box{border-color:#8f7fd0;background:rgba(255,255,255,.08)}
+html[data-theme="dark"] #checkTotal{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15)}
+html[data-theme="dark"] .opt{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.13)}
+html[data-theme="dark"] .opt:hover{background:rgba(255,255,255,.12)}
+html[data-theme="dark"] .opt.right{background:linear-gradient(120deg,rgba(214,247,232,.18),rgba(201,241,255,.18));border-color:rgba(159,227,196,.45)}
+html[data-theme="dark"] .opt.wrong{background:linear-gradient(120deg,rgba(255,224,234,.16),rgba(255,233,214,.14));border-color:rgba(255,179,201,.45)}
+html[data-theme="dark"] .why{background:rgba(255,255,255,.06)}
+html[data-theme="dark"] .footer-card{background:rgba(24,21,44,.72);border-color:rgba(255,255,255,.12)}
+html[data-theme="dark"] .footer-card a{color:var(--accent)}
+html[data-theme="dark"] .fuentes-list li{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)}
+html[data-theme="dark"] .src{border-top-color:rgba(180,160,255,.3)}
+html[data-theme="dark"] .src a{color:var(--accent)}
+html[data-theme="dark"] #toTop{color:#2f2456}
+html[data-theme="dark"] .badge-oficial{filter:saturate(.9) brightness(.95)}
+html[data-theme="dark"] .has-bg > .bg{opacity:.22;filter:saturate(.9) brightness(.85)}
+html[data-theme="dark"] #senales > .bg-crisis{opacity:.18}
+html[data-theme="dark"] #ciberseguridad > .bg-rostro{opacity:.17;filter:grayscale(.1)}
+html[data-theme="dark"] #ciberapocalipsis > .bg-matrix{opacity:.18}
+html[data-theme="dark"] #principios > .bg-cadenas{opacity:.07}
+html[data-theme="dark"] .quote-card{background:var(--glass);border-color:rgba(255,255,255,.12)}
+html[data-theme="dark"] .quote-card footer{color:var(--ink-soft)}
+html[data-theme="dark"] .quote-card cite{color:var(--ink)}
+html[data-theme="dark"] .diary-input{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px 3px rgba(0,0,0,.3)}
+html[data-theme="dark"] .diary-entry{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)}
+html[data-theme="dark"] .diary-prompt{background:rgba(255,255,255,.06)}
+html[data-theme="dark"] .offline-steps code{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.16)}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="blob b1" aria-hidden="true"></div>
+<div class="blob b2" aria-hidden="true"></div>
+<div class="blob b3" aria-hidden="true"></div>
+<div class="blob b4" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<nav class="topnav" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a class="brand" href="#inicio"><span class="brand-dot" aria-hidden="true"></span>Guía<span class="brand-long"> ciudadana</span></a>
+    <div class="nav-links">
+      <a href="#senales">Señales</a>
+      <a href="#preparacion">Preparación</a>
+      <a href="#seguridad">Seguridad</a>
+      <a href="#emergencias">Emergencias</a>
+      <a href="#ciberseguridad">Ciberseguridad</a>
+      <a href="#ciberapocalipsis">Apocalipsis</a>
+      <a href="#tiempo-libre">Ocio</a>
+      <a href="#checklists">Listas</a>
+      <a href="#quiz">Quiz</a>
+    </div>
+    <button class="motion-btn" id="themeToggle" type="button" aria-pressed="false">Modo noche</button>
+    <button class="motion-btn" id="motionToggle" type="button" aria-pressed="false">Pausar animaciones</button>
+  </div>
+</nav>
+
+<main id="contenido">
+
+  <!-- ============ HERO ============ -->
+  <header class="hero" id="inicio">
+    <div>
+      <span class="eyebrow">Guía ciudadana · versión 1.0 · 2011 · ciberseguridad 2026</span>
+      <h1>Supervivencia <span class="holo-text">ciudadana</span> en una crisis</h1>
+      <p class="lead">Consejos prácticos para civiles atrapados en una crisis social o digital: cómo detectar señales tempranas, prepararse, cuidarse y moverse sin exponerse. Basado en una guía ciudadana anónima de 2011 (publicada originalmente en inglés) y ampliado con una capa de ciberseguridad ciudadana de fuentes oficiales (CISA, NIST, ENISA, OWASP), con enlace a cada fuente.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#senales">Empezar por las señales</a>
+        <a class="btn ghost" href="#checklists">Ir a los checklists</a>
+      </div>
+      <div class="search-box" role="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+        <input id="search" type="search" placeholder="Buscar un consejo: gas, agua, celular, phishing, IA…" aria-label="Buscar consejos" autocomplete="off">
+        <span id="searchCount" class="search-meta" aria-live="polite" hidden></span>
+      </div>
+      <p id="searchEmpty" class="search-empty" hidden>No encontramos consejos con esa palabra. Probá con «agua», «gas», «grupo», «moto» o «phishing».</p>
+    </div>
+    <aside class="hero-art holo-frame" aria-hidden="true">
+      <div class="inner">
+        <div class="disc-wrap">
+          <div class="holo-disc"></div>
+          <div class="disc-core">v1.0<br>2011</div>
+        </div>
+        <strong>Lo que sostiene todo lo demás</strong>
+        <div class="tags" style="justify-content:center">
+          <span class="tag">Calma</span>
+          <span class="tag">Descanso</span>
+          <span class="tag">Cabeza clara</span>
+          <span class="tag">Grupo</span>
+          <span class="tag">Información</span>
+        </div>
+        <p style="font-size:.85rem;color:var(--ink-soft);margin:.5rem 0 0">La guía no es una panacea: usá criterio propio.</p>
+      </div>
+    </aside>
+  </header>
+
+  <!-- ============ PRINCIPIOS ============ -->
+  <section id="principios" class="has-bg" aria-labelledby="t-principios">
+    <div class="bg bg-cadenas" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Antes de todo</span>
+        <h2 class="sec-title" id="t-principios">No apagues tu cerebro</h2>
+        <p class="lead">La guía original es un punto de partida vivo, no una receta. Antes de cualquier decisión hay tres hábitos que sostienen el resto.</p>
+      </div>
+      <div class="grid reveal">
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3 class="card-title"><span class="num">1</span>No entres en pánico</h3>
+            <p>Mantené la cabeza fría. Las decisiones apuradas son las que más caro se pagan.</p>
+          </div>
+        </article>
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3 class="card-title"><span class="num">2</span>Descansá si el cuerpo lo pide</h3>
+            <p>La falta de sueño es un debilitador enorme y facilita los errores.</p>
+          </div>
+        </article>
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3 class="card-title"><span class="num">3</span>Evitá el alcohol y otras sustancias</h3>
+            <p>Nublan el juicio y reducen tu capacidad de reaccionar con calma en una situación estresante.</p>
+          </div>
+        </article>
+      </div>
+      <div class="banner reveal">
+        <strong>Nota de lectura:</strong> esta es una síntesis en español de una guía ciudadana anónima de 2011, <em>Survival Guide for Citizens in a Revolution</em> (versión 1.0, 15 páginas). Mezcla autoprotección con recomendaciones para moverse en contextos de crisis, tiene datos desactualizados y su propio autor aclara que no está completa. Priorizá siempre tu seguridad y la de quienes te rodean.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SEÑALES ============ -->
+  <section id="senales" class="has-bg" aria-labelledby="t-senales">
+    <div class="bg bg-crisis" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Capítulo 2</span>
+        <h2 class="sec-title" id="t-senales">Señales tempranas</h2>
+        <p class="lead">Las crisis sociales no empiezan de un día para el otro: se gestan durante períodos largos. Mantené ojos y oídos abiertos a…</p>
+      </div>
+      <div class="grid reveal">
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3 class="card-title"><span class="num">1</span>Tensión social previa</h3>
+            <p>Inquietud social creciente en las grandes ciudades antes de las concentraciones masivas.</p>
+          </div>
+        </article>
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3 class="card-title"><span class="num">2</span>Información que no cierra</h3>
+            <p>Versiones distintas o contradictorias sobre un mismo hecho. Contrastá con varias fuentes y evitá compartir rumores.</p>
+          </div>
+        </article>
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3 class="card-title"><span class="num">3</span>Interrupciones en redes y mensajería</h3>
+            <p>Lentitud, cortes parciales o caídas en plataformas conocidas. Al principio puede ser sutil; una interrupción amplia del acceso es una señal de alerta.</p>
+          </div>
+        </article>
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3 class="card-title"><span class="num">4</span>Cambios en la información disponible</h3>
+            <p>Diarios, radio y televisión que dejan de cubrir ciertos temas o reducen la variedad de voces. Contrastá siempre con varias fuentes.</p>
+          </div>
+        </article>
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3 class="card-title"><span class="num">5</span>Medidas excepcionales</h3>
+            <p>Cambios repentinos en las reglas de circulación, reunión o expresión. En situaciones graves, lo mejor es mantener la calma y priorizar tu seguridad.</p>
+          </div>
+        </article>
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3 class="card-title"><span class="num">6</span>Rumores y pánico</h3>
+            <p>En una crisis circulan versiones y miedo por todos lados. Mantené la calma, pensá antes de actuar y no actúes en caliente.</p>
+          </div>
+        </article>
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3 class="card-title"><span class="num">7</span>Tu país en tendencia mundial</h3>
+            <p>El nombre del país o de sus principales figuras aparece como tendencia global en redes sociales.</p>
+          </div>
+        </article>
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3 class="card-title"><span class="num">8</span>Contacto desde el exterior</h3>
+            <p>Amigos y familiares que viven afuera intentan comunicarse para ver si estás bien.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PREPARACIÓN ============ -->
+  <section id="preparacion" aria-labelledby="t-preparacion">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Capítulos 3 a 7</span>
+        <h2 class="sec-title" id="t-preparacion">Preparación en casa</h2>
+        <p class="lead">Comida, agua, medicamentos, una caja para evacuar y un botiquín: lo básico para aguantar sin depender de lo que cierre.</p>
+      </div>
+      <div class="grid reveal">
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3>Comida y agua</h3>
+            <ul>
+              <li>Tener al menos <strong>4 semanas (1 mes)</strong> de no perecederos de alto valor nutritivo, que no necesiten heladera, cocción ni casi agua.</li>
+              <li>Una bolsa de <strong>20 kg de arroz</strong> puede mantener a una persona cerca de 6 meses. También sirven granos secos, papas, fideos, pastas secas, lentejas y muchas conservas. Sumá harina y sal.</li>
+              <li>Lista: conservas de carne, legumbres, frutas y verduras; jugos enlatados; leche condensada o evaporada (mejor que fresca); miel; sopas enlatadas; mantequilla de maní, galletas, barras de granola, mix de frutos secos, avena, trigo, cebada, frutos secos (ojo con las alergias); vitaminas y minerales (sal, magnesio); comida para bebés, diabéticos o adultos mayores; comida de consuelo: galletas dulces, café instantáneo, té, caramelos, chocolate.</li>
+              <li>Ubicá una <strong>fuente segura de agua</strong>: no confíes en la canilla, las cañerías pueden dañarse. Comprá pastillas potabilizadoras por si no podés hervir.</li>
+              <li>Guardá todo en un lugar seco, fresco y seguro, lejos de humedad, plagas y personas ajenas.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3>Otros esenciales</h3>
+            <ul>
+              <li>Medicamentos de uso habitual, analgésicos, desinfectantes y botiquín básico. Consultá a un profesional antes de almacenar antibióticos.</li>
+              <li>Combustible para el auto.</li>
+              <li><strong>Efectivo</strong>: los bancos pueden cerrar y los cajeros o pagos con tarjeta no estar disponibles.</li>
+              <li>Cosas para trueque: libros, pilas, leña.</li>
+              <li>Linternas (una por persona) y pilas; las que se atan al cinturón evitan pérdidas.</li>
+              <li>Juguetes, libros y juegos de mesa para los chicos.</li>
+              <li>La guía recomienda evitar el alcohol y otras sustancias: empeoran la capacidad de afrontar una situación estresante.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3>Reunión familiar o vecinal</h3>
+            <p>Para que todos sepan cómo responder en el barrio, convocá una reunión y acuerden quién, qué, dónde, por qué y cuándo:</p>
+            <ul>
+              <li>Nombrar líderes y personas de contacto; hacer un censo del grupo para que todos se conozcan.</li>
+              <li>Cortes de luz y agua; cómo cortar agua, gas y electricidad en las llaves principales.</li>
+              <li>Qué hacer ante enfermedades graves o heridos; lista de personas con necesidades médicas y medicación.</li>
+              <li>Evacuación y punto de encuentro si se separan; qué hacer ante inundación, incendio o tormenta.</li>
+              <li>Cómo hacer fuego para cocinar y abrigarse; suministro de agua.</li>
+              <li>Quién atiende a personas con discapacidad, adultos mayores o niños.</li>
+              <li>Cómo distribuir y compartir la comida y el agua.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3>Red de asistencia</h3>
+            <ul>
+              <li>Armá una red con vecinos, familiares, amigos y compañeros de trabajo; decidí qué necesitás y asegurate de que sepan usar los equipos.</li>
+              <li>Si vivís en edificio, pedí a la administración que marque salidas accesibles y ayude en la evacuación.</li>
+              <li>Identificá personas con habilidades útiles: doctores, enfermeros, conductores de autobús.</li>
+              <li>Tené a mano teléfonos de emergencia (ambulancia, bomberos) y una lista escrita de direcciones de familiares. En una crisis a gran escala, los servicios de emergencia pueden estar saturados o no estar disponibles.</li>
+              <li>Enseñá a los chicos cómo y cuándo pedir ayuda.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3>Caja de evacuación («take box»)</h3>
+            <p>Todo lo necesario para reconstruir tu vida si evacuás y perdés todo:</p>
+            <ul>
+              <li>Pasaportes; certificados de nacimiento, matrimonio, adopción, divorcio y separación del servicio militar.</li>
+              <li>Copias de pólizas de seguro, hipoteca, títulos de casa y auto, recibos de compras grandes.</li>
+              <li>Escaneá álbumes familiares y recuerdos: guardalos en CD o disco externo y tené copia en la caja. Los CD pueden fallar.</li>
+              <li>Llevá los originales y, si podés, subí copias a internet.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3>Botiquín de primeros auxilios</h3>
+            <ul>
+              <li>Aprendé a usarlo y tenelo bien surtido: manual, kit para frenar sangrado, desinfectar y tratar heridas grandes y chicas.</li>
+              <li>Para limpiar heridas, el agua limpia y el jabón son suficientes; si no hay, usá agua potable.</li>
+              <li>Pañuelos, bandanas y sábanas pueden hacer de vendas.</li>
+              <li>Usá sentido común y aprendé qué hacer ante distintas lesiones: muchos objetos comunes tienen usos poco obvios.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3>Comunicación y registro</h3>
+            <ul>
+              <li>En una crisis, internet puede ser tu principal fuente de noticias: informate por fuentes oficiales y verificá lo que compartís. Aprendé a usar herramientas de navegación privada.</li>
+              <li>Conseguí una cámara para documentar, pero sé discreto: las personas que documentan pueden estar expuestas. Usá una cámara chica, disimulada como paquete o libro; si podés, hacelo acompañado.</li>
+              <li>Teléfonos y direcciones de emergencia a la vista y cerca del teléfono.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SEGURIDAD ============ -->
+  <section id="seguridad" aria-labelledby="t-seguridad">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Capítulos 8 y 9</span>
+        <h2 class="sec-title" id="t-seguridad">Estrategias y seguridad</h2>
+        <p class="lead">Cómo organizarse en grupos chicos, moverse, comunicarse y protegerte sin quedar expuesto.</p>
+      </div>
+      <div class="grid reveal">
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3>Grupos de confianza</h3>
+            <p>Agrupate en grupos chicos de amigos o vecinos: así te reconocés con facilidad y podés notar presencias ajenas al grupo. Conectá con grupos de otros barrios: cada barrio actúa como un grupo independiente pero listo para ayudar.</p>
+          </div>
+        </article>
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3>Identificación del grupo</h3>
+            <p>Un brazalete o pañuelo de color claro ayuda a que tu grupo te reconozca. Evitá ropa de camuflaje y logos que llamen la atención. Una bandana es multiuso.</p>
+          </div>
+        </article>
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3>Niños y personas vulnerables</h3>
+            <p>No dejes salir a los chicos si no estás seguro de que es seguro, y no los pierdas de vista. Acompañá a adultos mayores, personas con discapacidad y niños que estén solos en la calle: pueden estar perdidos o desorientados.</p>
+          </div>
+        </article>
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3>Mapeo colaborativo</h3>
+            <p>Dibujá un mapa o usá un plano de la ciudad y marcá lugares peligrosos y seguros, puntos de ayuda y canillas de agua. Se puede compartir con un mapa en línea si hay internet, pero no pongas información sensible: cualquiera puede verlo.</p>
+          </div>
+        </article>
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3>Contacto y punto de encuentro</h3>
+            <p>Si hay servicio celular, designá una persona de contacto para quien se pierda. Acuerden puntos de encuentro <strong>seguros pero visibles</strong> (un estacionamiento, la casa de un amigo fácil de reconocer).</p>
+          </div>
+        </article>
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3>Celulares: mucho cuidado</h3>
+            <p><strong>No uses el celular para coordinar acciones sensibles</strong> si estás en un contexto de alta vigilancia: los dispositivos pueden ser rastreados o monitoreados.</p>
+          </div>
+        </article>
+      </div>
+
+      <details class="acc reveal">
+        <summary>Más medidas de seguridad (moverse, cuidarse, vigilar, documentar)</summary>
+        <div class="acc-body">
+          <div class="acc-col searchable">
+            <h4>Moverse</h4>
+            <ul>
+              <li>Tené plan, ruta de escape, mapas y brújula (las antenas satelitales apuntan al ecuador).</li>
+              <li>Evitá viajar en auto salvo que seas un conductor muy seguro, conozcas el vehículo y puedas mantenerlo: un pinchazo en medio de una emergencia es lo último que necesitás.</li>
+              <li>Si viajás a pie, llevá solo lo imprescindible: mochilas o bolsos grandes te hacen destacar y estorban para correr.</li>
+              <li>En zonas desconocidas usá mapa o preguntá a lugareños con cuidado.</li>
+              <li>Alejate de zonas de riesgo en lugar de acercarte a mirar; si necesitás información, preguntá discretamente.</li>
+              <li>Ante la duda, volvé a un lugar más seguro (las alturas si se puede) acordado con tu grupo.</li>
+            </ul>
+          </div>
+          <div class="acc-col searchable">
+            <h4>Cuidarte y protegerte</h4>
+            <ul>
+              <li>Comé, tomá agua y dormí cuando lo necesites; aprendé a reconocer hipoglucemia, agotamiento, deshidratación, golpe de calor y crisis de asma en vos y en otros.</li>
+              <li>Ayudá a los heridos a moverse: un esguince leve puede volverse grave. Aprendé a improvisar camillas.</li>
+              <li>Protección: casco o gorra (una olla es algo), antiparras o lentes de sol, pañuelo para nariz y boca, calzado cómodo y resistente. Las botas con puntera de acero protegen de vidrio y clavos, aunque en frío pueden provocar congelación.</li>
+              <li>Medias de repuesto: pies mojados = ampollas. Si te salen ampollas, cubrí la zona con cinta o curitas antes de salir.</li>
+              <li>Evitá enfrentamientos y situaciones de violencia; priorizá tu integridad y no te expongas innecesariamente. Mantenete calmado y evitá discusiones.</li>
+            </ul>
+          </div>
+          <div class="acc-col searchable">
+            <h4>Grupo, guardias y comunicaciones</h4>
+            <ul>
+              <li>Acordá una señal de alerta con ruido (silbato, vuvuzela, kazoo, cencerro) y señales no verbales: tizas en paredes, silbidos, señas con manos y brazos.</li>
+              <li>Sistema de compañero: nunca te separes del grupo solo. Quedate donde veas y te vean.</li>
+              <li>Turnos de vigilancia de 3–4 horas cuando otros duermen; los chicos y adultos mayores necesitan más sueño.</li>
+              <li>Compartí información y números de contacto con otros grupos. La información es la protección más importante.</li>
+              <li>Anotá datos de vehículos o situaciones que te resulten inusuales (color, marca, modelo) y documentá con discreción.</li>
+              <li>Teléfono cargado, monedas o tarjeta, ubicación de teléfonos públicos y, si podés, teléfono satelital. Aprendé a usar módem dial-up.</li>
+              <li>Tené números de emergencia a mano: cada uno debe saber qué hacer y adónde ir (hospital, casa de un familiar).</li>
+            </ul>
+          </div>
+          <div class="acc-col searchable">
+            <h4>Documentar y construir red</h4>
+            <ul>
+              <li>Si presenciás hechos graves, documentalos con fecha, hora y lugar, y compartilos con medios u organizaciones de confianza, después de avisar a tu entorno.</li>
+              <li>No escribas nombres, alias ni correos: nada que pueda identificar a una persona.</li>
+              <li>Construí alianzas de barrio y redes de comunicación sin exponer a nadie.</li>
+              <li>La guía original es un documento vivo: su fuente prometía más material técnico y ayuda en las semanas siguientes.</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ EMERGENCIAS EN LA CALLE ============ -->
+  <section id="emergencias" aria-labelledby="t-emergencias">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Capítulos 10 a 13</span>
+        <h2 class="sec-title" id="t-emergencias">Emergencias en la calle</h2>
+        <p class="lead">Qué hacer si te sorprende una multitud, un agente químico o una situación de riesgo. Elegí una situación:</p>
+      </div>
+
+      <div class="tabs reveal" role="tablist" aria-label="Situaciones">
+        <button class="tab" role="tab" id="tab-calle" aria-controls="panel-calle" aria-selected="true" type="button">En la calle</button>
+        <button class="tab" role="tab" id="tab-gas" aria-controls="panel-gas" aria-selected="false" tabindex="-1" type="button">Agentes químicos</button>
+        <button class="tab" role="tab" id="tab-goma" aria-controls="panel-goma" aria-selected="false" tabindex="-1" type="button">Proyectiles de goma</button>
+        <button class="tab" role="tab" id="tab-real" aria-controls="panel-real" aria-selected="false" tabindex="-1" type="button">Disparos</button>
+        <button class="tab" role="tab" id="tab-protestas" aria-controls="panel-protestas" aria-selected="false" tabindex="-1" type="button">Multitudes</button>
+        <button class="tab" role="tab" id="tab-robos" aria-controls="panel-robos" aria-selected="false" tabindex="-1" type="button">Robos y riesgo personal</button>
+      </div>
+
+      <div class="holo-frame tab-panel reveal" role="tabpanel" id="panel-calle" aria-labelledby="tab-calle">
+        <div class="inner">
+          <div class="tips">
+            <div class="tip searchable">
+              <h4>Antes de salir</h4>
+              <p>Ropa que cubra la mayor parte del cuerpo (pantalón largo, manga larga) y calzado cómodo para caminar. Pensá tus rutas de escape y refugios antes de que haga falta. Llevá efectivo en billetes chicos repartido en distintos lugares (zapato, ropa interior, forro): para transporte o compras imprevistas. Si estás en el exterior, registrate en tu consulado y llevá pasaporte o visa.</p>
+            </div>
+            <div class="tip searchable">
+              <h4>Mantené la calma y no tomes partido</h4>
+              <p>Pasá lo más inadvertido posible y movete lenta y cuidadosamente hacia afuera de la multitud. Pegate a paredes o barreras cuando puedas. No tomes partido: tu objetivo es salir.</p>
+            </div>
+            <div class="tip searchable">
+              <h4>La multitud es como una corriente de océano</h4>
+              <p>En una aglomeración grande, el centro se mueve más rápido que los bordes. No vayas contra el flujo, ni siquiera si empieza una estampida: en una estampida movete en diagonal, con el flujo, hacia los bordes. Nunca caigas al piso.</p>
+            </div>
+            <div class="tip searchable">
+              <h4>Aléjate de la aglomeración</h4>
+              <p>Cada minuto en el medio aumenta el riesgo de lesiones. Caminá con paso firme, sin correr. Aprovechá un portal, una calle lateral o un pasillo para alejarte. A veces conviene seguir con la multitud hasta estar seguro de poder salir.</p>
+            </div>
+            <div class="tip searchable">
+              <h4>Evitá el transporte público</h4>
+              <p>Autobuses, subtes y trenes suelen estar fuera de servicio o repletos. Las estaciones de subte son especialmente malas: son difíciles de evacuar y los agentes químicos se acumulan en espacios cerrados y bajos.</p>
+            </div>
+            <div class="tip searchable">
+              <h4>Si vas en auto</h4>
+              <p>Dirigite con calma hacia un lugar seguro; si la ruta está bloqueada, avanzá despacio y con bocina. Puertas cerradas y ventanas arriba. Si hay un control o un corte de calle, detenete a distancia y seguí las indicaciones. La multitud también desconfía de los autos: cualquier paso entre la gente hacelo con paciencia.</p>
+            </div>
+            <div class="tip searchable">
+              <h4>Evitá las calles principales</h4>
+              <p>Las avenidas, plazas y zonas de mucho tránsito se llenan de gente: preferí calles laterales poco transitadas. Si tenés que moverte, elegí horarios y calles tranquilas y evitá las zonas más concurridas.</p>
+            </div>
+            <div class="tip searchable">
+              <h4>Adentro y quedate adentro</h4>
+              <p>Los incidentes ocurren en la calle: un edificio sólido es tu mejor protección. Usá un subsuelo o pasillo interior, puertas y ventanas cerradas; no mires desde ventanas ni balcones. Ubicá al menos dos salidas por si tenés que evacuar. Si hay fuego en el edificio, salí rápido; si el edificio se vuelve inseguro, buscá una salida alternativa y alejate.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="holo-frame tab-panel reveal" role="tabpanel" id="panel-gas" aria-labelledby="tab-gas" hidden>
+        <div class="inner">
+          <div class="tips">
+            <div class="tip searchable">
+              <h4>Viento y distancia</h4>
+              <p>Los agentes químicos pueden causar dolor severo, problemas respiratorios y ceguera. Mantenete lejos de la zona afectada. Mirá de dónde viene el viento y movete en contra del viento. Pasá la información entre la gente de la calle sobre por dónde salir.</p>
+            </div>
+            <div class="tip searchable">
+              <h4>Máscara siempre</h4>
+              <p>Nunca salgas sin máscara: incluso las máscaras de papel que dan en consultorios o los tapabocas de jardinería dan alguna protección. Las antiparras de buceo retienen bastante.</p>
+            </div>
+            <div class="tip searchable">
+              <h4>Fibras sintéticas</h4>
+              <p>Nylon, acrílico o poliéster: el gas no se queda en la ropa hecha de esas fibras.</p>
+            </div>
+            <div class="tip searchable">
+              <h4>Agua y suero</h4>
+              <p>Una tela húmeda ayuda a reducir la irritación en la piel. Para los ojos, enjuagá con suero fisiológico (solución salina) o agua fría limpia en abundancia, y lavá también la piel expuesta. Si los síntomas son graves, buscá atención médica.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="holo-frame tab-panel reveal" role="tabpanel" id="panel-goma" aria-labelledby="tab-goma" hidden>
+        <div class="inner">
+          <div class="tips">
+            <div class="tip searchable">
+              <h4>Cubrite si no podés alejarte</h4>
+              <p>Usá lo que tengas a mano para proteger cabeza y torso: una tapa, una mochila o ropa gruesa pueden amortiguar el impacto. Lo más importante es mantener la distancia y buscar un lugar seguro.</p>
+            </div>
+            <div class="tip searchable">
+              <h4>Liviano y listo para moverte</h4>
+              <p>No uses nada demasiado pesado ni incómodo: mantenerte liviano te permite moverte rápido hacia una zona segura.</p>
+            </div>
+            <div class="tip searchable">
+              <h4>No enfrentes</h4>
+              <p>Mantenete lejos de quien lanza los proyectiles y no respondas a la agresión. Buscá cobertura sólida y alejate del lugar en cuanto sea seguro.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="holo-frame tab-panel reveal" role="tabpanel" id="panel-real" aria-labelledby="tab-real" hidden>
+        <div class="inner">
+          <div class="tips">
+            <div class="tip searchable">
+              <h4>Si hay disparos, agachate y alejate</h4>
+              <p>Agachate, buscá una cobertura sólida (muros, columnas, vehículos) y alejate del lugar en cuanto sea seguro. No corras en línea recta ni te quedes a observar.</p>
+            </div>
+            <div class="tip searchable">
+              <h4>Atender heridos</h4>
+              <p>Pedí ayuda a dos o tres personas para sacar al herido del peligro inmediato y llevarlo a una ambulancia o a personal médico. Hablale con calma y decile que vas a buscar ayuda. No grites: mantener la calma evita más pánico. Si hay heridos, llamá a emergencias.</p>
+            </div>
+            <div class="tip searchable">
+              <h4>Salí de la zona</h4>
+              <p>No te quedes. Retrocedé agachado y usá autos, entradas de sótanos, muros o cualquier cosa que sirva de cobertura hasta llegar a un lugar seguro.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="holo-frame tab-panel reveal" role="tabpanel" id="panel-protestas" aria-labelledby="tab-protestas" hidden>
+        <div class="inner">
+          <div class="tips">
+            <div class="tip searchable">
+              <h4>Movimientos de multitud</h4>
+              <p>Cuando una concentración crece, puede volverse impredecible. La recomendación es mantener distancia de los bordes, identificar las salidas y no quedar en el centro de la aglomeración.</p>
+            </div>
+            <div class="tip searchable">
+              <h4>Ropa cómoda y discreta</h4>
+              <p>Usá ropa cómoda, calzado cerrado y sin logos llamativos. Llevá agua, una capa impermeable y tus documentos. Si vas a documentar, hacelo con discreción y sin exponer a otras personas.</p>
+            </div>
+            <div class="tip searchable">
+              <h4>Protección e hidratación</h4>
+              <p>Llevá agua y suero fisiológico para los ojos. Si hay agentes químicos en el aire, una mascarilla o un pañuelo húmedo puede ayudar; alejate del lugar y buscá un espacio ventilado.</p>
+            </div>
+            <div class="tip searchable">
+              <h4>No obstruyas las salidas</h4>
+              <p>Mantené libres los pasos y las salidas. No manipules objetos que puedan causar daño ni bloquees calles o accesos: eso complica la evacuación y puede generar más riesgo para todos.</p>
+            </div>
+            <div class="tip searchable">
+              <h4>No quedes atrapado</h4>
+              <p>Si la situación se tensa, alejate hacia un costado y salí por una calle lateral. Seguí las indicaciones de quienes organizan la concentración y, si te piden retirarte, hacelo.</p>
+            </div>
+            <div class="tip searchable">
+              <h4>Punto de encuentro y seguridad del grupo</h4>
+              <p>Quedate con tu grupo; si te separás y es seguro, quedate donde estás. Acordá uno o dos puntos de encuentro y una hora fija. Mantené el teléfono cargado y compartí tu ubicación solo con personas de confianza.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="holo-frame tab-panel reveal" role="tabpanel" id="panel-robos" aria-labelledby="tab-robos" hidden>
+        <div class="inner">
+          <div class="tips">
+            <div class="tip searchable">
+              <h4>Robo o amenaza</h4>
+              <p>Si te amenazan, entregá lo que piden: tu integridad vale más que cualquier objeto. Evitá resistirte si hay armas y, cuando sea seguro, alejate y pedí ayuda.</p>
+            </div>
+            <div class="tip searchable">
+              <h4>No llames la atención</h4>
+              <p>No alardees de tus reservas de comida ni de tu dinero. No confíes en gente nueva. Escondé objetos de valor en distintos lugares: si te amenazan, entregá algo y conservá una reserva segura.</p>
+            </div>
+            <div class="tip searchable">
+              <h4>Prevención</h4>
+              <p>Cuidá tu exposición: mantenete en lugares públicos y acompañada si es posible; no te aísles; desconfiá de desconocidos. Usá ropa cómoda para moverte y llevá un silbato. Ante cualquier situación incómoda, pedí ayuda.</p>
+            </div>
+            <div class="tip searchable">
+              <h4>Si te agreden: cómo reaccionar</h4>
+              <p>Hacé ruido y gritá «¡Fuego!» o «¡Socorro!» para atraer atención y pedí ayuda. No te traslades a un lugar aislado: quedate donde estés. Si podés, escapá y buscá a alguien de confianza o a la policía. No te resistas si eso aumenta el peligro.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CIBERSEGURIDAD ============ -->
+  <section id="ciberseguridad" class="has-bg" aria-labelledby="t-ciberseguridad">
+    <div class="bg bg-rostro" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Capa añadida · fuentes oficiales</span>
+        <h2 class="sec-title" id="t-ciberseguridad">Ciberseguridad ciudadana</h2>
+        <p class="lead">Estos consejos <strong>no salen de la guía ciudadana de 2011</strong>: son recomendaciones de prevención de organismos oficiales de ciberseguridad. Cada tarjeta indica de dónde viene y enlaza al documento original (última consulta: diciembre de 2026).</p>
+      </div>
+      <div class="banner reveal">
+        <strong>Cómo leer esta sección:</strong> las tarjetas con la etiqueta <span class="badge-oficial">Oficial</span> citan agencias de gobierno o estándares públicos (CISA, NIST, ENISA, FBI, NCSC, OWASP, MITRE). La etiqueta <span class="badge-oficial exp">Experto</span> señala una fuente independiente reconocida. Los enlaces se abren en una pestaña nueva solo si los tocás; la página no se conecta a ningún servidor.
+      </div>
+
+      <div class="grid reveal">
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3 class="card-title">Contraseñas y 2FA: lo primero que hay que blindar</h3>
+            <ul>
+              <li>Usá contraseñas de <strong>al menos 16 caracteres</strong>, aleatorias y distintas para cada cuenta. Un gestor de contraseñas las crea y las guarda por vos.</li>
+              <li>Activá la <strong>verificación en dos pasos (MFA/2FA)</strong> en correo, banco, redes y toda cuenta que la ofrezca: es la medida que más protege aunque te roben la contraseña.</li>
+              <li>Preferí una app autenticadora o una passkey antes que el código por SMS. Revisá sesiones abiertas y dispositivos desconocidos.</li>
+            </ul>
+            <p class="src"><span class="badge-oficial">Oficial</span> <a href="https://www.cisa.gov/secure-our-world/use-strong-passwords" target="_blank" rel="noopener noreferrer">CISA · Use strong passwords ↗</a> · <a href="https://www.cisa.gov/secure-our-world/turn-mfa" target="_blank" rel="noopener noreferrer">CISA · Turn on MFA ↗</a> · <a href="https://pages.nist.gov/800-63-4/sp800-63b.html" target="_blank" rel="noopener noreferrer">NIST SP 800-63B ↗</a></p>
+          </div>
+        </article>
+
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3 class="card-title">Phishing: el engaño que llega por mensaje</h3>
+            <ul>
+              <li>Desconfiá de mensajes que piden actuar <strong>ya</strong>, con premios o amenazas. Verificá por otro canal (la web oficial o un teléfono conocido), nunca con el enlace del mensaje.</li>
+              <li>Nunca compartas códigos de verificación ni contraseñas. Con IA los mensajes ya pueden estar <strong>perfectamente escritos</strong>: las faltas de ortografía dejaron de ser una pista fiable.</li>
+              <li>Si sospechás, no toques enlaces ni adjuntos: reportá y borrá.</li>
+            </ul>
+            <p class="src"><span class="badge-oficial">Oficial</span> <a href="https://www.cisa.gov/secure-our-world/recognize-and-report-phishing" target="_blank" rel="noopener noreferrer">CISA · Recognize and Report Phishing ↗</a> · <a href="https://www.cisa.gov/resources-tools/resources/phishing-guidance-stopping-attack-cycle-phase-one" target="_blank" rel="noopener noreferrer">CISA/NSA/FBI/MS-ISAC · Phishing Guidance (2023) ↗</a></p>
+          </div>
+        </article>
+
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3 class="card-title">Voces y videos falsos (deepfakes)</h3>
+            <ul>
+              <li>Con unos segundos de audio se puede clonar una voz, y un video puede mostrar a alguien que nunca dijo eso. Pueden imitar a un familiar o a una figura pública.</li>
+              <li>Acordá una <strong>palabra clave familiar</strong>. Ante una llamada o video que pide dinero, datos o códigos, cortá y devolvé la llamada al número que ya conocés.</li>
+              <li>Cuidá lo que publicás: tus fotos, videos y audios pueden usarse para entrenar estos clones.</li>
+            </ul>
+            <p class="src"><span class="badge-oficial">Oficial</span> <a href="https://www.ic3.gov/PSA/2025/PSA250515/" target="_blank" rel="noopener noreferrer">FBI IC3 · Suplantación con voces IA (2025) ↗</a> · <a href="https://www.ic3.gov/PSA/2025/PSA251219" target="_blank" rel="noopener noreferrer">FBI IC3 · Actualización (dic. 2025) ↗</a></p>
+          </div>
+        </article>
+
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3 class="card-title">Si tus datos aparecen en una filtración masiva</h3>
+            <ul>
+              <li>Cuando hay un hackeo masivo se filtran correos, contraseñas y datos personales. Consultá <a href="https://haveibeenpwned.com/" target="_blank" rel="noopener noreferrer">haveibeenpwned.com</a> para ver en qué filtraciones aparece tu correo.</li>
+              <li>Cambiá la contraseña del servicio afectado y de <strong>todas</strong> las cuentas donde la repetías; activá MFA.</li>
+              <li>Esperá phishing dirigido que mencione datos reales. Si te llega un correo con una contraseña vieja y amenazas, no pagues ni respondas: es un engaño habitual.</li>
+            </ul>
+            <p class="src"><span class="badge-oficial">Oficial</span> <a href="https://www.enisa.europa.eu/publications/enisa-threat-landscape-2026" target="_blank" rel="noopener noreferrer">ENISA · Threat Landscape 2026 ↗</a> · <a href="https://www.cisa.gov/stopransomware/ransomware-guide" target="_blank" rel="noopener noreferrer">CISA · #StopRansomware Guide ↗</a> · <span class="badge-oficial exp">Experto</span> <a href="https://haveibeenpwned.com/" target="_blank" rel="noopener noreferrer">Have I Been Pwned ↗</a></p>
+          </div>
+        </article>
+
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3 class="card-title">Ransomware y respaldos</h3>
+            <ul>
+              <li>Hacé copias de lo importante con la regla <strong>3-2-1</strong>: tres copias, en dos medios distintos, y una fuera de casa o sin conexión.</li>
+              <li>Mantené el sistema y las aplicaciones actualizados: las actualizaciones cierran las puertas que usan estos ataques.</li>
+              <li>Si te cifran archivos: desconectá el equipo de la red, no pagues, pedí ayuda y denunciá. No reconectes el disco de respaldo hasta estar seguro.</li>
+            </ul>
+            <p class="src"><span class="badge-oficial">Oficial</span> <a href="https://www.cisa.gov/stopransomware/ransomware-guide" target="_blank" rel="noopener noreferrer">CISA · #StopRansomware Guide (2023) ↗</a> · <a href="https://www.cisa.gov/secure-our-world/update-software" target="_blank" rel="noopener noreferrer">CISA · Update software ↗</a></p>
+          </div>
+        </article>
+
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3 class="card-title">Usar IA sin regalar datos</h3>
+            <ul>
+              <li>Lo que pegás en un chatbot puede quedar guardado: no compartas contraseñas, documentos de identidad, datos de salud o bancarios ni direcciones exactas.</li>
+              <li>La IA puede inventar datos con seguridad. Verificá fechas, cifras y consejos médicos o legales en fuentes oficiales.</li>
+              <li>Desconfiá de extensiones o «agentes» que piden acceso a tus cuentas. Y recordá que un correo, una web o un documento pueden traer instrucciones ocultas para la IA (<em>prompt injection</em>).</li>
+            </ul>
+            <p class="src"><span class="badge-oficial">Oficial</span> <a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener noreferrer">OWASP · Top 10 for LLM Apps (2025) ↗</a> · <a href="https://csrc.nist.gov/pubs/ai/100/2/e2025/final" target="_blank" rel="noopener noreferrer">NIST AI 100-2e2025 ↗</a> · <a href="https://atlas.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATLAS ↗</a> · <a href="https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development" target="_blank" rel="noopener noreferrer">CISA/NCSC · Secure AI Development (2023) ↗</a></p>
+          </div>
+        </article>
+
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3 class="card-title">Celular y privacidad en la calle</h3>
+            <ul>
+              <li>Bloqueo de pantalla, cifrado y actualizaciones al día. Revisá permisos de ubicación, micrófono y cámara, y borrá las apps que no uses.</li>
+              <li>Cuidado con el Wi-Fi público y las redes abiertas. Usá mensajería cifrada para coordinar y desconfiá de enlaces acortados.</li>
+              <li>En una concentración: no uses el celular para coordinar acciones sensibles (la guía original lo dice y sigue vigente), llevalo con batería y bloqueo activado, y considerá dejarlo en casa si el riesgo es alto.</li>
+            </ul>
+            <p class="src"><span class="badge-oficial">Oficial</span> <a href="https://www.enisa.europa.eu/publications/enisa-threat-landscape-2026" target="_blank" rel="noopener noreferrer">ENISA · Threat Landscape 2026 ↗</a> · <a href="https://www.cisa.gov/secure-our-world/recognize-and-report-phishing" target="_blank" rel="noopener noreferrer">CISA · Secure Our World ↗</a> · <span class="badge-oficial">Base</span> Guía ciudadana (2011)</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ APOCALIPSIS CIBERNÉTICO ============ -->
+  <section id="ciberapocalipsis" class="has-bg" aria-labelledby="t-ciberapocalipsis">
+    <div class="bg bg-matrix" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Escenario extremo · fuentes oficiales y expertos</span>
+        <h2 class="sec-title" id="t-ciberapocalipsis">Apocalipsis cibernético: guía de campo</h2>
+        <p class="lead">¿Y si se caen internet, la luz y los pagos a la vez? No hay robots hostiles ni Matrix, pero sí apagones prolongados, ransomware y ataques acelerados por IA. Esto es lo que dicen organismos oficiales, ingenieros y expertos, con la fuente de cada dato.</p>
+      </div>
+
+      <div class="cyber-hero reveal">
+        <div class="cyber-hero-bg" aria-hidden="true"></div>
+        <div class="cyber-hero-inner">
+          <p class="cyber-tag">// escenario de referencia</p>
+          <ul class="cyber-readout">
+            <li><span>Robots hostiles estilo Terminator</span><b class="ok">sin evidencia</b></li>
+            <li><span>Apagón prolongado o caída de servicios</span><b class="warn">realista · planificar</b></li>
+            <li><span>Ataques con IA a escala</span><b class="warn">en aumento</b></li>
+          </ul>
+          <p class="cyber-src">Según el Canadian Centre for Cyber Security (ITSAP.10.009, dic. 2026), la ENISA (Threat Landscape 2026) y expertos consultados por BBC Future (dic. 2026).</p>
+        </div>
+      </div>
+
+      <div class="grid reveal">
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3 class="card-title">Qué es realista (y qué es cine)</h3>
+            <ul>
+              <li>En este apocalipsis cibernético no hay evidencia de robots hostiles ni de una Matrix. El riesgo documentado es más aburrido y más probable: <strong>ransomware</strong>, caída de servicios, ataques a infraestructura crítica e <strong>IA que abarata y acelera los ataques</strong>.</li>
+              <li>El Canadian Centre for Cyber Security (dic. 2026) advierte que la IA hace los ataques «más rápidos, escalables y creíbles», y que sistemas autónomos podrían atacar «a velocidad de máquina».</li>
+              <li>La ENISA (2026) ubica ransomware, explotación de vulnerabilidades y ataques asistidos por IA entre las principales amenazas de la Unión Europea.</li>
+            </ul>
+            <p class="src"><span class="badge-oficial">Oficial</span> <a href="https://www.cyber.gc.ca/en/guidance/preparing-digital-disruption-itsap10009" target="_blank" rel="noopener noreferrer">Canadian Centre for Cyber Security · ITSAP.10.009 (2026) ↗</a> · <a href="https://www.enisa.europa.eu/publications/enisa-threat-landscape-2026" target="_blank" rel="noopener noreferrer">ENISA · Threat Landscape 2026 ↗</a></p>
+          </div>
+        </article>
+
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3 class="card-title">El plan de 4 pasos (Canadá)</h3>
+            <ul>
+              <li><strong>Sabé de qué dependés:</strong> comunicación, pagos y banca, mapas, nube, salud y farmacia, domótica.</li>
+              <li><strong>Planeá cómo seguir sin eso:</strong> contacto fuera de tu zona, horarios para reintentar, teléfonos en papel, puntos de encuentro.</li>
+              <li><strong>Probá las alternativas antes:</strong> apagá Wi-Fi y datos y fijate qué sigue funcionando (mapas offline, gestor de contraseñas, llaves físicas).</li>
+              <li><strong>Actualizá el plan</strong> cuando cambien tu situación, la tecnología o la amenaza.</li>
+            </ul>
+            <p class="src"><span class="badge-oficial">Oficial</span> <a href="https://www.cyber.gc.ca/en/guidance/preparing-digital-disruption-itsap10009" target="_blank" rel="noopener noreferrer">Canadian Centre for Cyber Security · Preparing for a digital disruption (2026) ↗</a></p>
+          </div>
+        </article>
+
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3 class="card-title">Tu kit para 72 horas (y más)</h3>
+            <ul>
+              <li><strong>Agua:</strong> un galón (casi 4 litros) por persona y día para varios días. <strong>Comida</strong> no perecedera para varios días.</li>
+              <li>Radio a batería o manivela, linterna, pilas, botiquín, silbato, mascarilla, lona y cinta, bolsas, llave de paso, abrelatas manual y mapas locales.</li>
+              <li>Celular con cargador y batería externa; medicación; efectivo en billetes chicos; documentos importantes en papel o copia cifrada.</li>
+            </ul>
+            <p class="src"><span class="badge-oficial">Oficial</span> <a href="https://www.ready.gov/build-a-kit" target="_blank" rel="noopener noreferrer">Ready.gov (FEMA/DHS) · Build A Kit (2026) ↗</a> · <a href="https://www.cyber.gc.ca/en/guidance/preparing-digital-disruption-itsap10009" target="_blank" rel="noopener noreferrer">Canadian Centre · ITSAP.10.009 ↗</a></p>
+          </div>
+        </article>
+
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3 class="card-title">Efectivo y datos offline: lo que una tormenta no se lleva</h3>
+            <ul>
+              <li>Si se cae la red de pagos, el <strong>efectivo</strong> es lo único que sigue funcionando: guardá billetes chicos.</li>
+              <li>Documentos clave en papel o en un disco externo cifrado: identidad, seguros, salud, cuentas, teléfonos, mapas y códigos de recuperación.</li>
+              <li>Comprobá que tu gestor de contraseñas funcione <strong>sin internet</strong>; si no, tené una copia segura offline.</li>
+            </ul>
+            <p class="src"><span class="badge-oficial">Oficial</span> <a href="https://www.cyber.gc.ca/en/guidance/preparing-digital-disruption-itsap10009" target="_blank" rel="noopener noreferrer">Canadian Centre · ITSAP.10.009 (2026) ↗</a> · <a href="https://www.ready.gov/cybersecurity" target="_blank" rel="noopener noreferrer">Ready.gov · Cybersecurity (2026) ↗</a> · <span class="badge-oficial exp">Experto</span> <a href="https://engineeredprep.com/articles/cyberattack-on-infrastructure-an-outage-from-a-keyboard" target="_blank" rel="noopener noreferrer">Engineered Preparedness (2026) ↗</a></p>
+          </div>
+        </article>
+
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3 class="card-title">Durante la caída: no regales lo que te queda</h3>
+            <ul>
+              <li>Verificá con fuentes oficiales, radio o material impreso. Desconfiá de audios y videos (pueden ser IA) y de pedidos urgentes de dinero que usan la crisis como excusa.</li>
+              <li>Usá tu <strong>palabra clave familiar</strong>; no bajes la seguridad para «volver a estar online»; no conectes dispositivos desconocidos.</li>
+              <li>Si un pago falla o queda colgado, no lo repitas a ciegas: anotá hora y referencia y consultá por el canal oficial.</li>
+            </ul>
+            <p class="src"><span class="badge-oficial">Oficial</span> <a href="https://www.cyber.gc.ca/en/guidance/preparing-digital-disruption-itsap10009" target="_blank" rel="noopener noreferrer">Canadian Centre · ITSAP.10.009 (2026) ↗</a> · <a href="https://www.ready.gov/cybersecurity" target="_blank" rel="noopener noreferrer">Ready.gov · Cybersecurity (2026) ↗</a></p>
+          </div>
+        </article>
+
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3 class="card-title">Cuando vuelve la conexión</h3>
+            <ul>
+              <li>Cambiá las contraseñas de las cuentas importantes (correo, banco, gobierno), activá MFA y revisá movimientos y sesiones.</li>
+              <li>Seguí mirando tus cuentas unas semanas; actualizá desde las tiendas oficiales; restablecé el equipo solo si sospechás que quedó comprometido.</li>
+              <li>Reportá actividad sospechosa a tu banco, a la policía y al CERT de tu país.</li>
+            </ul>
+            <p class="src"><span class="badge-oficial">Oficial</span> <a href="https://www.cyber.gc.ca/en/guidance/preparing-digital-disruption-itsap10009" target="_blank" rel="noopener noreferrer">Canadian Centre · ITSAP.10.009 (2026) ↗</a> · <a href="https://www.ready.gov/cybersecurity" target="_blank" rel="noopener noreferrer">Ready.gov · Cybersecurity (2026) ↗</a></p>
+          </div>
+        </article>
+
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3 class="card-title">Para ingenieros: la red también se cae por un teclado</h3>
+            <ul>
+              <li>La electricidad es la dependencia madre: sin energía caen el agua, los pagos, el combustible, las comunicaciones y la refrigeración.</li>
+              <li>CISA (EE. UU.) publicó <em>Surviving a Catastrophic Power Outage</em> (NIAC) y <em>Ten Steps of Resilient Power</em> para diseñar instalaciones críticas que aguanten días sin red.</li>
+              <li>Un análisis de ingeniería lo resume así: prepararse para un ataque a la infraestructura es prepararse para un corte de varios días, más dos cosas que una tormenta no se lleva: <strong>efectivo y datos offline</strong>.</li>
+            </ul>
+            <p class="src"><span class="badge-oficial">Oficial</span> <a href="https://www.cisa.gov/resources-tools/resources/niac-catastrophic-power-outage-study" target="_blank" rel="noopener noreferrer">CISA · NIAC Catastrophic Power Outage Study ↗</a> · <a href="https://www.cisa.gov/resources-tools/resources/ten-steps-resilient-power" target="_blank" rel="noopener noreferrer">CISA · Ten Steps of Resilient Power ↗</a> · <span class="badge-oficial exp">Experto</span> <a href="https://engineeredprep.com/articles/cyberattack-on-infrastructure-an-outage-from-a-keyboard" target="_blank" rel="noopener noreferrer">Engineered Preparedness (2026) ↗</a></p>
+          </div>
+        </article>
+      </div>
+
+      <div class="quotes reveal">
+        <blockquote class="quote-card">
+          <p>«No hace falta ir a un apocalipsis zombi completo; alcanza con tener lo básico listo.»</p>
+          <footer><cite>Jason Healey</cite>, exfuncionario de ciberseguridad del gobierno de EE. UU. y académico en Columbia University · <a href="https://www.bbc.com/future/article/20261209-the-ai-hackpocalypse-is-coming-heres-how-to-get-ready" target="_blank" rel="noopener noreferrer">BBC Future, dic. 2026 ↗</a></footer>
+        </blockquote>
+        <blockquote class="quote-card">
+          <p>«Puede que veamos muchas interrupciones del estilo de un huracán de forma habitual.»</p>
+          <footer><cite>Dmitri Alperovitch</cite>, presidente de Silverado Policy Accelerator · <a href="https://www.bbc.com/future/article/20261209-the-ai-hackpocalypse-is-coming-heres-how-to-get-ready" target="_blank" rel="noopener noreferrer">BBC Future, dic. 2026 ↗</a></footer>
+        </blockquote>
+        <blockquote class="quote-card">
+          <p>«A largo plazo, los defensores llevan ventaja. Pero a corto plazo, los atacantes van a causar estragos en todo.»</p>
+          <footer><cite>Bruce Schneier</cite>, criptógrafo y fellow de la Harvard Kennedy School · <a href="https://www.bbc.com/future/article/20261209-the-ai-hackpocalypse-is-coming-heres-how-to-get-ready" target="_blank" rel="noopener noreferrer">BBC Future, dic. 2026 ↗</a></footer>
+        </blockquote>
+      </div>
+      <p class="note" style="margin-top:.7rem">Citas traducidas del inglés; el original está en la fuente enlazada. Terminator y Matrix se usan solo como referencia cultural: no describen un riesgo documentado.</p>
+
+      <details class="acc reveal">
+        <summary>Fuentes para seguir leyendo: guías oficiales, ingenieros y expertos</summary>
+        <div class="acc-body">
+          <div class="acc-col searchable">
+            <h4>Guías oficiales</h4>
+            <ul>
+              <li><a href="https://www.cyber.gc.ca/en/guidance/preparing-digital-disruption-itsap10009" target="_blank" rel="noopener noreferrer">Canadian Centre for Cyber Security · Preparing for a digital disruption (ITSAP.10.009, dic. 2026) ↗</a></li>
+              <li><a href="https://www.ready.gov/cybersecurity" target="_blank" rel="noopener noreferrer">Ready.gov (FEMA/DHS) · Cybersecurity (2026) ↗</a></li>
+              <li><a href="https://www.ready.gov/build-a-kit" target="_blank" rel="noopener noreferrer">Ready.gov (FEMA/DHS) · Build A Kit (2026) ↗</a></li>
+              <li><a href="https://www.cisa.gov/resources-tools/resources/niac-catastrophic-power-outage-study" target="_blank" rel="noopener noreferrer">CISA · NIAC Surviving a Catastrophic Power Outage (2020) ↗</a></li>
+              <li><a href="https://www.cisa.gov/resources-tools/resources/ten-steps-resilient-power" target="_blank" rel="noopener noreferrer">CISA · Ten Steps of Resilient Power (2024) ↗</a></li>
+            </ul>
+          </div>
+          <div class="acc-col searchable">
+            <h4>Expertos e ingenieros</h4>
+            <ul>
+              <li><a href="https://www.bbc.com/future/article/20261209-the-ai-hackpocalypse-is-coming-heres-how-to-get-ready" target="_blank" rel="noopener noreferrer">BBC Future · «The AI “hackpocalypse” is coming for you — here's how to get ready» (10 dic. 2026) ↗</a></li>
+              <li><a href="https://engineeredprep.com/articles/cyberattack-on-infrastructure-an-outage-from-a-keyboard" target="_blank" rel="noopener noreferrer">Engineered Preparedness · «The grid runs on software now» (1 abr. 2026) ↗</a></li>
+              <li><a href="https://cherokee.ces.ncsu.edu/news/digital-disruption-a-practical-guide" target="_blank" rel="noopener noreferrer">N.C. Cooperative Extension (NC State University) · «Digital Disruption: A Practical Guide» (24 jul. 2026) ↗</a></li>
+              <li><a href="https://www.enisa.europa.eu/publications/enisa-threat-landscape-2026" target="_blank" rel="noopener noreferrer">ENISA · Threat Landscape 2026 (sep. 2026) ↗</a></li>
+            </ul>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ TIEMPO LIBRE ============ -->
+  <section id="tiempo-libre" aria-labelledby="t-tiempo-libre">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Tiempos muertos · sin pantalla</span>
+        <h2 class="sec-title" id="t-tiempo-libre">Tiempo libre: diario y hobbies</h2>
+        <p class="lead">No todo es estar alerta. En una crisis también hay horas de espera, y tener algo que hacer con las manos y la cabeza ayuda a mantener la calma. Escribí tu diario y elegí un hobby para pasar el rato.</p>
+      </div>
+
+      <div class="holo-frame reveal diary-frame">
+        <div class="inner diary">
+          <div class="check-head">
+            <h3>Diario de supervivencia</h3>
+            <span id="diaryCount" class="check-count">0 entradas</span>
+          </div>
+          <p class="note">Se guarda solo en este navegador (localStorage): no se envía a ningún lado. Podés exportarlo como archivo de texto cuando quieras.</p>
+          <label for="diaryInput" class="sr-only">Escribí una entrada del diario</label>
+          <textarea id="diaryInput" class="diary-input" rows="4" placeholder="¿Cómo estás hoy? ¿Qué necesitás? ¿Qué hiciste para sentirte mejor?"></textarea>
+          <div class="diary-actions">
+            <button class="btn" id="diarySave" type="button">Guardar entrada</button>
+            <button class="mini-btn" id="diaryPrompt" type="button">Dame una pregunta</button>
+            <button class="mini-btn" id="diaryExport" type="button">Exportar .txt</button>
+            <button class="mini-btn" id="diaryClear" type="button">Borrar todo</button>
+            <span id="diaryStatus" class="diary-status" role="status" aria-live="polite"></span>
+          </div>
+          <p id="diaryPromptText" class="diary-prompt" hidden></p>
+          <div class="divider"></div>
+          <ul id="diaryList" class="diary-list"></ul>
+          <p id="diaryEmpty" class="note">Todavía no hay entradas. Escribí la primera arriba.</p>
+        </div>
+      </div>
+
+      <h3 class="subhead reveal">Hobbies para la espera</h3>
+      <div class="grid reveal">
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3 class="card-title">Para la cabeza</h3>
+            <ul>
+              <li>Leer una novela, un manual o un cuaderno de notas; escribir; aprender algo nuevo (un idioma, primeros auxilios, huerta).</li>
+              <li>Crucigramas, sudoku, ajedrez o juegos de ingenio con lápiz y papel.</li>
+            </ul>
+            <p class="src"><span class="badge-oficial">Oficial</span> <a href="https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/five-steps-to-mental-wellbeing/" target="_blank" rel="noopener noreferrer">NHS · 5 steps to mental wellbeing ↗</a> · <a href="https://www.who.int/publications/i/item/9789240003927" target="_blank" rel="noopener noreferrer">OMS · Doing What Matters in Times of Stress ↗</a></p>
+          </div>
+        </article>
+
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3 class="card-title">Para las manos</h3>
+            <ul>
+              <li>Dibujar, tejer o hacer crochet, origami, manualidades, reparar objetos o cocinar con lo que haya.</li>
+              <li>Una huerta en macetas o en frascos: plantar, regar y ver crecer algo también entretiene.</li>
+            </ul>
+            <p class="src"><span class="badge-oficial">Oficial</span> <a href="https://www.ptsd.va.gov/disaster_events/for_everyone/selfcare_after_disaster.asp" target="_blank" rel="noopener noreferrer">VA PTSD · Self-Care After Disaster Events ↗</a> · <a href="https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/five-steps-to-mental-wellbeing/" target="_blank" rel="noopener noreferrer">NHS · 5 steps ↗</a></p>
+          </div>
+        </article>
+
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3 class="card-title">Para compartir</h3>
+            <ul>
+              <li>Juegos de mesa y de cartas, música, cantar, contar historias o leer en voz alta.</li>
+              <li>Escribir cartas a mano, enseñar algo a otra persona o armar un club de lectura con el grupo.</li>
+            </ul>
+            <p class="src"><span class="badge-oficial">Oficial</span> <a href="https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/five-steps-to-mental-wellbeing/" target="_blank" rel="noopener noreferrer">NHS · 5 steps (connect) ↗</a> · <a href="https://www.ready.gov/coping-disaster" target="_blank" rel="noopener noreferrer">Ready.gov · Coping with Disaster ↗</a></p>
+          </div>
+        </article>
+
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3 class="card-title">Para el cuerpo y la calma</h3>
+            <ul>
+              <li>Estiramientos, caminar por un lugar seguro, respiración lenta o meditación.</li>
+              <li>Una rutina de sueño y comidas a horario: el cuerpo también necesita pausas.</li>
+            </ul>
+            <p class="src"><span class="badge-oficial">Oficial</span> <a href="https://www.who.int/publications/i/item/9789240003927" target="_blank" rel="noopener noreferrer">OMS · Doing What Matters in Times of Stress ↗</a> · <a href="https://www.ready.gov/coping-disaster" target="_blank" rel="noopener noreferrer">Ready.gov · Coping with Disaster ↗</a></p>
+          </div>
+        </article>
+
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3 class="card-title">Con poco (o nada)</h3>
+            <ul>
+              <li>Una baraja, lápiz y papel, un cuaderno, hilo, latas o piedras alcanzan para juegos de palabras, adivinanzas, dibujos o para inventar un juego nuevo.</li>
+              <li>Armar un álbum de recuerdos, ordenar fotos viejas o escribir la historia de la familia.</li>
+            </ul>
+            <p class="src"><span class="badge-oficial">Práctica</span> Ideas para improvisar sin recursos</p>
+          </div>
+        </article>
+
+        <article class="holo-frame searchable">
+          <div class="inner">
+            <h3 class="card-title">Para los chicos</h3>
+            <ul>
+              <li>Dibujar, títeres con medias, casas con cajas, leer en voz alta, cocinar juntos o una búsqueda del tesoro por la casa.</li>
+              <li>Los juegos y las rutinas ayudan a que los niños se sientan seguros.</li>
+            </ul>
+            <p class="src"><span class="badge-oficial">Oficial</span> <a href="https://www.ready.gov/coping-disaster" target="_blank" rel="noopener noreferrer">Ready.gov · Coping with Disaster (children) ↗</a> · <a href="https://www.who.int/publications/i/item/9789240003927" target="_blank" rel="noopener noreferrer">OMS ↗</a></p>
+          </div>
+        </article>
+      </div>
+      <p class="note reveal" style="margin-top:.8rem">Si el malestar es intenso o no pasa, hablá con alguien de confianza y buscá ayuda profesional. Los hobbies son un apoyo, no un reemplazo del cuidado de la salud mental.</p>
+    </div>
+  </section>
+
+  <!-- ============ CHECKLISTS ============ -->
+  <section id="checklists" aria-labelledby="t-checklists">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Capítulo 15</span>
+        <h2 class="sec-title" id="t-checklists">Checklists esenciales</h2>
+        <p class="lead">Marcá lo que ya tenés. El progreso se guarda solo en tu navegador (localStorage): no se envía a ningún lado.</p>
+        <span id="checkTotal">0 tildados</span>
+      </div>
+      <div id="checklistGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section id="quiz" aria-labelledby="t-quiz">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Ponete a prueba</span>
+        <h2 class="sec-title" id="t-quiz">Quiz rápido</h2>
+        <p class="lead">Ocho preguntas para ver si los consejos te quedaron. Podés repetirlo las veces que quieras.</p>
+      </div>
+      <div class="holo-frame quiz-frame reveal">
+        <div class="inner">
+          <form id="quizForm" novalidate></form>
+          <div class="quiz-actions">
+            <button class="btn" id="quizSubmit" type="submit" form="quizForm">Comprobar respuestas</button>
+            <span class="quiz-result" id="quizResult" role="status" aria-live="polite" hidden></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FUENTES ============ -->
+  <section id="fuentes" aria-labelledby="t-fuentes">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Fuentes</span>
+        <h2 class="sec-title" id="t-fuentes">De dónde sale esto</h2>
+      </div>
+      <div class="footer-card reveal">
+        <h3>Fuente base: guía ciudadana anónima (2011)</h3>
+        <p>Contenido traducido, resumido y reorganizado de la guía <strong>«Survival Guide for Citizens in a Revolution»</strong> (atribuida a un colectivo anónimo), versión 1.0 (15 páginas, febrero de 2011). La guía original es anónima, colaborativa y estaba pensada para actualizarse; esta web es una síntesis educativa y no garantiza tu seguridad ni reemplaza asesoramiento profesional.</p>
+        <div class="divider"></div>
+        <details>
+          <summary style="cursor:pointer;font-weight:700;color:var(--ink)">Referencias que citaba el PDF original (2011, pueden estar caídas)</summary>
+          <ul>
+            <li>Un manual de preparación familiar para emergencias (LDS Preparedness Manual).</li>
+            <li>Dos artículos de 2011 sobre herramientas de comunicación y organización.</li>
+            <li>Enlaces cortos a guías y recursos de conexión para zonas con cortes de internet.</li>
+          </ul>
+          <p class="note" style="margin-top:.5rem">La mayoría de estos enlaces de 2011 ya no están activos; se conservan solo como referencia histórica.</p>
+        </details>
+      </div>
+
+      <div class="footer-card reveal" style="margin-top:1rem">
+        <h3>Fuentes oficiales de ciberseguridad (consulta: diciembre de 2026)</h3>
+        <p>La sección <a href="#ciberseguridad">Ciberseguridad ciudadana</a> resume recomendaciones de prevención de estos documentos. Cada tarjeta enlaza a su fuente; acá está la lista completa:</p>
+        <ul class="fuentes-list">
+          <li><strong>CISA</strong> (EE. UU.) — <a href="https://www.cisa.gov/secure-our-world/use-strong-passwords" target="_blank" rel="noopener noreferrer">Secure Our World: contraseñas seguras ↗</a>, <a href="https://www.cisa.gov/secure-our-world/turn-mfa" target="_blank" rel="noopener noreferrer">activar MFA ↗</a>, <a href="https://www.cisa.gov/secure-our-world/recognize-and-report-phishing" target="_blank" rel="noopener noreferrer">reconocer y reportar phishing ↗</a> y <a href="https://www.cisa.gov/secure-our-world/update-software" target="_blank" rel="noopener noreferrer">actualizar software ↗</a></li>
+          <li><strong>CISA, NSA, FBI y MS-ISAC</strong> — <a href="https://www.cisa.gov/resources-tools/resources/phishing-guidance-stopping-attack-cycle-phase-one" target="_blank" rel="noopener noreferrer">Phishing Guidance: Stopping the Attack Cycle at Phase One (2023) ↗</a></li>
+          <li><strong>CISA</strong> — <a href="https://www.cisa.gov/stopransomware/ransomware-guide" target="_blank" rel="noopener noreferrer">#StopRansomware Guide (2023) ↗</a></li>
+          <li><strong>NIST</strong> (EE. UU.) — <a href="https://pages.nist.gov/800-63-4/sp800-63b.html" target="_blank" rel="noopener noreferrer">SP 800-63B: Digital Identity Guidelines — Authentication and Authenticator Management ↗</a></li>
+          <li><strong>ENISA</strong> (Unión Europea) — <a href="https://www.enisa.europa.eu/publications/enisa-threat-landscape-2026" target="_blank" rel="noopener noreferrer">Threat Landscape 2026 (septiembre de 2026) ↗</a></li>
+          <li><strong>FBI IC3</strong> (EE. UU.) — <a href="https://www.ic3.gov/PSA/2025/PSA250515/" target="_blank" rel="noopener noreferrer">suplantación de funcionarios con mensajes y voces generadas por IA (mayo de 2025) ↗</a> y <a href="https://www.ic3.gov/PSA/2025/PSA251219" target="_blank" rel="noopener noreferrer">actualización (diciembre de 2025) ↗</a></li>
+          <li><strong>OWASP</strong> — <a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener noreferrer">Top 10 for LLM Applications (2025) ↗</a></li>
+          <li><strong>NIST</strong> — <a href="https://csrc.nist.gov/pubs/ai/100/2/e2025/final" target="_blank" rel="noopener noreferrer">AI 100-2e2025: Adversarial Machine Learning — Taxonomy and Terminology (marzo de 2025) ↗</a></li>
+          <li><strong>MITRE</strong> — <a href="https://atlas.mitre.org/" target="_blank" rel="noopener noreferrer">ATLAS: Adversarial Threat Landscape for AI Systems ↗</a></li>
+          <li><strong>CISA y NCSC</strong> (EE. UU. y Reino Unido) — <a href="https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development" target="_blank" rel="noopener noreferrer">Guidelines for Secure AI System Development (2023) ↗</a></li>
+          <li><strong>Have I Been Pwned</strong> (Troy Hunt, fuente experta independiente) — <a href="https://haveibeenpwned.com/" target="_blank" rel="noopener noreferrer">haveibeenpwned.com ↗</a></li>
+        </ul>
+        <p class="note" style="margin-top:.8rem">Los documentos oficiales están en inglés. Las traducciones y síntesis son nuestras: si hay diferencias, vale el documento original. Ninguna fuente garantiza tu seguridad ni reemplaza asesoramiento profesional.</p>
+        <p style="margin-top:.8rem"><a href="#inicio">Volver al inicio</a></p>
+      </div>
+
+      <div class="footer-card reveal" style="margin-top:1rem">
+        <h3>Fuentes del escenario ciberapocalíptico (consulta: diciembre de 2026)</h3>
+        <p>La sección <a href="#ciberapocalipsis">Apocalipsis cibernético</a> se apoya en guías oficiales de preparación para caídas prolongadas de servicios y en análisis de expertos e ingenieros:</p>
+        <ul class="fuentes-list">
+          <li><strong>Canadian Centre for Cyber Security</strong> (Gobierno de Canadá) — <a href="https://www.cyber.gc.ca/en/guidance/preparing-digital-disruption-itsap10009" target="_blank" rel="noopener noreferrer">Preparing for a digital disruption (ITSAP.10.009, diciembre de 2026) ↗</a></li>
+          <li><strong>Ready.gov</strong> (FEMA / DHS, EE. UU.) — <a href="https://www.ready.gov/cybersecurity" target="_blank" rel="noopener noreferrer">Cybersecurity (2026) ↗</a> y <a href="https://www.ready.gov/build-a-kit" target="_blank" rel="noopener noreferrer">Build A Kit (2026) ↗</a></li>
+          <li><strong>CISA</strong> (EE. UU.) — <a href="https://www.cisa.gov/resources-tools/resources/niac-catastrophic-power-outage-study" target="_blank" rel="noopener noreferrer">NIAC · Surviving a Catastrophic Power Outage (2020) ↗</a> y <a href="https://www.cisa.gov/resources-tools/resources/ten-steps-resilient-power" target="_blank" rel="noopener noreferrer">Ten Steps of Resilient Power (2024) ↗</a></li>
+          <li><strong>BBC Future</strong> — <a href="https://www.bbc.com/future/article/20261209-the-ai-hackpocalypse-is-coming-heres-how-to-get-ready" target="_blank" rel="noopener noreferrer">«The AI “hackpocalypse” is coming for you — here's how to get ready» (10 de diciembre de 2026) ↗</a>, con declaraciones de Jason Healey, Dmitri Alperovitch y Bruce Schneier</li>
+          <li><strong>Engineered Preparedness</strong> (Daniel MacLeod) — <a href="https://engineeredprep.com/articles/cyberattack-on-infrastructure-an-outage-from-a-keyboard" target="_blank" rel="noopener noreferrer">«The grid runs on software now» (1 de abril de 2026) ↗</a></li>
+          <li><strong>N.C. Cooperative Extension</strong> (NC State University) — <a href="https://cherokee.ces.ncsu.edu/news/digital-disruption-a-practical-guide" target="_blank" rel="noopener noreferrer">«Digital Disruption: A Practical Guide» (24 de julio de 2026) ↗</a></li>
+        </ul>
+        <p class="note" style="margin-top:.8rem">Terminator y Matrix se mencionan solo como referencia cultural: no son fuentes ni describen un riesgo documentado. Las citas de expertos son traducciones nuestras del artículo original.</p>
+        <p style="margin-top:.8rem"><a href="#inicio">Volver al inicio</a></p>
+      </div>
+
+      <div class="footer-card reveal" style="margin-top:1rem">
+        <h3>Fuentes de bienestar y tiempo libre (consulta: diciembre de 2026)</h3>
+        <p>La sección <a href="#tiempo-libre">Tiempo libre</a> se apoya en recomendaciones de organismos de salud y preparación para emergencias:</p>
+        <ul class="fuentes-list">
+          <li><strong>Organización Mundial de la Salud (OMS)</strong> — <a href="https://www.who.int/publications/i/item/9789240003927" target="_blank" rel="noopener noreferrer">Doing What Matters in Times of Stress: An Illustrated Guide (2020) ↗</a></li>
+          <li><strong>NHS (Reino Unido)</strong> — <a href="https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/five-steps-to-mental-wellbeing/" target="_blank" rel="noopener noreferrer">5 steps to mental wellbeing ↗</a></li>
+          <li><strong>U.S. Department of Veterans Affairs (PTSD)</strong> — <a href="https://www.ptsd.va.gov/disaster_events/for_everyone/selfcare_after_disaster.asp" target="_blank" rel="noopener noreferrer">Self-Care After Disaster Events ↗</a></li>
+          <li><strong>Ready.gov (FEMA / DHS, EE. UU.)</strong> — <a href="https://www.ready.gov/coping-disaster" target="_blank" rel="noopener noreferrer">Coping with Disaster (2026) ↗</a></li>
+        </ul>
+        <p class="note" style="margin-top:.8rem">Los hobbies y el diario son un apoyo para sobrellevar la espera; no reemplazan la atención profesional de la salud mental. Si el malestar es intenso o persiste, buscá ayuda.</p>
+        <p style="margin-top:.8rem"><a href="#inicio">Volver al inicio</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-card reveal" id="offline">
+      <h3>Usarla sin internet (PC y celular)</h3>
+      <p>La página no necesita servidor propio: se guarda en tu dispositivo y se abre como una app.</p>
+      <ol class="offline-steps">
+        <li><strong>PC:</strong> en Chrome o Edge, tocá el ícono de instalar en la barra de direcciones (o el menú → «Instalar app»). También podés clonar el repositorio y abrir <code>index.html</code>.</li>
+        <li><strong>Android:</strong> menú del navegador → «Agregar a pantalla de inicio» o «Instalar app».</li>
+        <li><strong>iPhone:</strong> Compartir → «Agregar a pantalla de inicio».</li>
+        <li>Con una visita previa, el <strong>service worker</strong> guarda la página, los estilos y las imágenes en caché: después abre sin conexión.</li>
+      </ol>
+      <p class="offline-actions">
+        <button class="btn" id="installBtn" type="button" hidden>Instalar app</button>
+        <span id="offlineStatus" class="diary-status" role="status" aria-live="polite"></span>
+      </p>
+    </div>
+    <p style="margin-top:1rem">Hecho por Polita Digital · 2026 · HTML, CSS y JavaScript en un solo archivo, sin scripts externos, fuentes remotas ni rastreo. Los enlaces a las fuentes oficiales solo se abren si los tocás.</p>
+    <p>Proyecto de hobby y entretenimiento: las referencias a Terminator y Matrix son ciencia ficción; los consejos de prevención están citados con fuentes oficiales y, ante una emergencia real, valen los servicios locales.</p>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="Volver arriba">↑</button>
+
+<noscript>
+  <style>.reveal{opacity:1;transform:none}</style>
+</noscript>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- utilidades ---------- */
+  var $  = function(sel, root){ return (root||document).querySelector(sel); };
+  var $$ = function(sel, root){ return Array.prototype.slice.call((root||document).querySelectorAll(sel)); };
+  var store = (function(){
+    var mem = {};
+    return {
+      get: function(k){ try { return window.localStorage.getItem(k); } catch(e){ return (k in mem) ? mem[k] : null; } },
+      set: function(k,v){ try { window.localStorage.setItem(k,v); } catch(e){ mem[k] = v; } }
+    };
+  })();
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- pausar / reanudar animaciones ---------- */
+  var html = document.documentElement;
+  var motionBtn = $('#motionToggle');
+  var motionOff = reduceMotion || store.get('anon-motion') === 'off';
+  function applyMotion(){
+    html.classList.toggle('no-motion', motionOff);
+    motionBtn.setAttribute('aria-pressed', String(motionOff));
+    motionBtn.textContent = motionOff ? 'Reanudar animaciones' : 'Pausar animaciones';
+  }
+  motionBtn.addEventListener('click', function(){
+    motionOff = !motionOff;
+    store.set('anon-motion', motionOff ? 'off' : 'on');
+    applyMotion();
+  });
+  applyMotion();
+
+  /* ---------- modo noche / modo día ---------- */
+  var themeBtn = $('#themeToggle');
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+  function applyTheme(){
+    var dark = html.getAttribute('data-theme') === 'dark';
+    themeBtn.setAttribute('aria-pressed', String(dark));
+    themeBtn.textContent = dark ? 'Modo día' : 'Modo noche';
+    if (themeMeta) themeMeta.setAttribute('content', dark ? '#100e1c' : '#fffafd');
+  }
+  themeBtn.addEventListener('click', function(){
+    var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    store.set('anon-theme', next);
+    applyTheme();
+  });
+  if (systemDark && systemDark.addEventListener) {
+    systemDark.addEventListener('change', function(ev){
+      if (!store.get('anon-theme')) {
+        html.setAttribute('data-theme', ev.matches ? 'dark' : 'light');
+        applyTheme();
+      }
+    });
+  }
+  applyTheme();
+
+  /* ---------- aparición al hacer scroll ---------- */
+  var reveals = $$('.reveal');
+  function revealAll(){ reveals.forEach(function(el){ el.classList.add('in'); }); }
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    var revealIORan = false;
+    var revealIO = new IntersectionObserver(function(entries){
+      revealIORan = true;
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add('in'); revealIO.unobserve(en.target); }
+      });
+    }, { threshold: 0.06 });
+    reveals.forEach(function(el){ revealIO.observe(el); });
+    /* resguardo: si el observer no llegó a correr, mostramos todo igual */
+    window.setTimeout(function(){ if (!revealIORan) revealAll(); }, 1500);
+  } else {
+    revealAll();
+  }
+
+  /* ---------- link activo en la navegación ---------- */
+  var navLinks = $$('.nav-links a');
+  var navSections = navLinks.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean);
+  if ('IntersectionObserver' in window && navSections.length) {
+    var navIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) {
+          navLinks.forEach(function(a){
+            a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id);
+          });
+        }
+      });
+    }, { rootMargin: '-42% 0px -52% 0px' });
+    navSections.forEach(function(sec){ navIO.observe(sec); });
+  }
+
+  /* ---------- brillo que sigue al puntero en los marcos holográficos ---------- */
+  if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+    $$('.holo-frame').forEach(function(card){
+      card.addEventListener('pointermove', function(ev){
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (((ev.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
+        card.style.setProperty('--my', (((ev.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
+      });
+    });
+  }
+
+  /* ---------- pestañas accesibles ---------- */
+  function setupTabs(root){
+    var tabs = $$('[role="tab"]', root);
+    var panels = tabs.map(function(t){ return document.getElementById(t.getAttribute('aria-controls')); });
+    function activate(i, focus){
+      tabs.forEach(function(t, j){
+        var on = j === i;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        if (panels[j]) panels[j].hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+    }
+    tabs.forEach(function(t, i){
+      t.addEventListener('click', function(){ activate(i); });
+      t.addEventListener('keydown', function(ev){
+        var k = ev.key, j = i;
+        if (k === 'ArrowRight') j = (i + 1) % tabs.length;
+        else if (k === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+        else if (k === 'Home') j = 0;
+        else if (k === 'End') j = tabs.length - 1;
+        else return;
+        ev.preventDefault();
+        activate(j, true);
+      });
+    });
+    var initial = tabs.findIndex(function(t){ return t.getAttribute('aria-selected') === 'true'; });
+    activate(initial >= 0 ? initial : 0);
+    return { tabs: tabs, panels: panels, activate: activate };
+  }
+  var tabsCtl = setupTabs($('#emergencias'));
+
+  /* ---------- búsqueda de consejos ---------- */
+  var searchInput = $('#search');
+  var searchCount = $('#searchCount');
+  var searchEmpty = $('#searchEmpty');
+  var searchables = $$('.searchable');
+  function norm(str){
+    return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+  function applySearch(){
+    var q = norm(searchInput.value.trim());
+    var total = 0;
+    var panelCounts = {};
+    searchables.forEach(function(el){
+      var ok = !q || norm(el.textContent).indexOf(q) !== -1;
+      el.classList.toggle('is-filtered', !ok);
+      if (ok && q) {
+        total++;
+        var panel = el.closest ? el.closest('.tab-panel') : null;
+        if (panel) panelCounts[panel.id] = (panelCounts[panel.id] || 0) + 1;
+      }
+    });
+    if (q) {
+      if (tabsCtl) {
+        var activeIdx = tabsCtl.tabs.findIndex(function(t){ return t.getAttribute('aria-selected') === 'true'; });
+        if (activeIdx >= 0 && !panelCounts[tabsCtl.panels[activeIdx].id]) {
+          var first = -1;
+          for (var i = 0; i < tabsCtl.panels.length; i++) {
+            if (panelCounts[tabsCtl.panels[i].id]) { first = i; break; }
+          }
+          if (first >= 0) tabsCtl.activate(first);
+        }
+      }
+      searchCount.textContent = total === 1 ? '1 consejo' : total + ' consejos';
+      searchCount.hidden = false;
+      searchEmpty.hidden = total !== 0;
+    } else {
+      searchCount.hidden = true;
+      searchEmpty.hidden = true;
+    }
+  }
+  searchInput.addEventListener('input', applySearch);
+
+  /* ---------- checklists ---------- */
+  var CHECK_DATA = [
+    {
+      id: 'comm',
+      title: 'Comunicaciones',
+      note: 'Guardá estos ítems en recipientes herméticos (bolsas al vacío o estuches impermeables de camping).',
+      items: [
+        'Libreta de teléfonos y direcciones de amigos y familiares',
+        'Teléfonos de amigos y familiares',
+        'Direcciones de amigos y familiares',
+        'Radio CB',
+        'Celular',
+        'Computadora (notebook, netbook)',
+        'Listas y libros de frecuencias',
+        'Mapa de tu zona',
+        'Módems (56k, ISDN, 3G, equipos WiFi)',
+        'Postales pre-dirigidas con estampilla',
+        'Radio a manivela',
+        'Radio de onda corta',
+        'Bengalas de carretera',
+        'Bengalas de señal',
+        'Espejo de señal',
+        'Silbato de señal'
+      ]
+    },
+    {
+      id: 'docs',
+      title: 'Documentos',
+      items: [
+        'Números de cuenta bancaria',
+        'Certificados de nacimiento, defunción, matrimonio y divorcio',
+        'Números de tarjetas y teléfonos de denuncia por robo o extravío',
+        'Escrituras y contratos',
+        'Pólizas de seguro de casa y de vida',
+        'Inventario de bienes valiosos del hogar',
+        'Registros médicos, incluidas vacunas',
+        'Dinero en efectivo',
+        'Pasaportes de cada miembro de la familia',
+        'Números de seguridad social',
+        'Acciones y bonos',
+        'Certificados de vacunación'
+      ]
+    },
+    {
+      id: 'aids',
+      title: 'Primeros auxilios',
+      items: [
+        'Vendaje elástico (Ace)',
+        'Curitas',
+        'Vendas elásticas',
+        'Gasas',
+        'Vendas para quemaduras (Second Skin)',
+        'Vendas triangulares',
+        'Kit de parto',
+        'Apósitos para quemaduras surtidos',
+        'Cierres mariposa / Leukostrips',
+        'Algodón',
+        'Hisopos',
+        'Cuentagotas',
+        'Apósitos para los ojos',
+        'Manual de primeros auxilios',
+        'Gasa de 2"',
+        'Gasa de 3"',
+        'Guantes de látex',
+        'Férula SAM',
+        'Bisturí',
+        'Tijeras quirúrgicas de punta',
+        'Tijeras de trauma (shears)',
+        'Kit para mordedura de serpiente',
+        'Mantas térmicas',
+        'Apósitos estériles',
+        'Cinta quirúrgica',
+        'Termómetro',
+        'Baja lenguas',
+        'Pinzas'
+      ]
+    },
+    {
+      id: 'digital',
+      title: 'Seguridad digital',
+      note: 'Prevención recomendada por organismos oficiales de ciberseguridad (CISA, NIST, ENISA, OWASP). Se guarda solo en este navegador.',
+      items: [
+        'Contraseñas largas y únicas para cada cuenta',
+        'Gestor de contraseñas instalado y en uso',
+        'Verificación en dos pasos (MFA) en correo, banco y redes',
+        'Copia de respaldo de fotos y documentos (regla 3-2-1)',
+        'Sistema operativo y aplicaciones actualizados',
+        'Código de palabra familiar contra llamadas y videos falsos',
+        'Revisé si mi correo apareció en filtraciones de datos',
+        'Permisos de ubicación, micrófono y cámara revisados',
+        'Bloqueo de pantalla y cifrado activados en el celular',
+        'Sé cómo reportar un mensaje de phishing'
+      ]
+    },
+    {
+      id: 'apoca',
+      title: 'Kit ciberapocalipsis',
+      note: 'Preparación para una caída prolongada de internet, electricidad o pagos (Canadian Centre for Cyber Security, Ready.gov, CISA).',
+      items: [
+        'Agua: un galón (casi 4 litros) por persona y día para varios días',
+        'Comida no perecedera para al menos 3 días',
+        'Radio a batería o manivela y pilas de repuesto',
+        'Linterna y batería externa cargada',
+        'Efectivo en billetes chicos',
+        'Documentos importantes en papel o copia cifrada offline',
+        'Teléfonos y contactos clave anotados en papel',
+        'Plan familiar para cuando se caen internet y el teléfono',
+        'Palabra clave familiar acordada contra suplantaciones',
+        'Probé qué apps funcionan sin internet'
+      ]
+    },
+    {
+      id: 'ocio',
+      title: 'Tiempo libre',
+      note: 'Cosas para hacer en los tiempos muertos, sin depender de la pantalla.',
+      items: [
+        'Libro o cuaderno y lápiz',
+        'Baraja de cartas o juego de mesa',
+        'Instrumento musical o radio',
+        'Material para manualidades (hilo, papel, tijeras)',
+        'Juegos de ingenio: ajedrez, crucigramas o sudoku',
+        'Lista de hobbies para probar sin pantalla',
+        'Actividades acordadas con el grupo o la familia'
+      ]
+    }
+  ];
+
+  var ckState = {};
+  try { ckState = JSON.parse(store.get('anon-checklists-v1') || '{}') || {}; } catch(e){ ckState = {}; }
+
+  var ckGrid = $('#checklistGrid');
+  ckGrid.innerHTML = CHECK_DATA.map(function(cat){
+    var rows = cat.items.map(function(item, i){
+      return '<label class="check">' +
+        '<input type="checkbox" id="chk-' + cat.id + '-' + i + '" data-cat="' + cat.id + '" data-idx="' + i + '"' + (ckState[cat.id + ':' + i] ? ' checked' : '') + '>' +
+        '<span class="box" aria-hidden="true"></span>' +
+        '<span class="txt">' + item + '</span>' +
+      '</label>';
+    }).join('');
+    return '<article class="holo-frame">' +
+      '<div class="inner">' +
+        '<div class="check-head"><h3>' + cat.title + '</h3><span class="check-count" id="count-' + cat.id + '">0/' + cat.items.length + '</span></div>' +
+        (cat.note ? '<p class="note">' + cat.note + '</p>' : '') +
+        '<div class="bar" id="bar-' + cat.id + '" role="progressbar" aria-label="Progreso de ' + cat.title + '" aria-valuemin="0" aria-valuemax="' + cat.items.length + '" aria-valuenow="0"><i></i></div>' +
+        '<div class="checks">' + rows + '</div>' +
+        '<button type="button" class="mini-btn" data-reset="' + cat.id + '">Limpiar ' + cat.title.toLowerCase() + '</button>' +
+      '</div>' +
+    '</article>';
+  }).join('');
+
+  function updateChecklists(){
+    var totalDone = 0, totalAll = 0;
+    CHECK_DATA.forEach(function(cat){
+      var boxes = $$('input[data-cat="' + cat.id + '"]', ckGrid);
+      var done = boxes.filter(function(b){ return b.checked; }).length;
+      totalDone += done;
+      totalAll += cat.items.length;
+      var countEl = $('#count-' + cat.id);
+      var bar = $('#bar-' + cat.id);
+      if (countEl) countEl.textContent = done + '/' + cat.items.length;
+      if (bar) {
+        bar.setAttribute('aria-valuenow', String(done));
+        var fill = $('i', bar);
+        if (fill) fill.style.width = (cat.items.length ? Math.round((done / cat.items.length) * 100) : 0) + '%';
+      }
+    });
+    $('#checkTotal').textContent = totalDone + ' de ' + totalAll + ' tildados';
+  }
+
+  ckGrid.addEventListener('change', function(ev){
+    var box = ev.target;
+    if (!box || box.type !== 'checkbox') return;
+    ckState[box.getAttribute('data-cat') + ':' + box.getAttribute('data-idx')] = box.checked;
+    store.set('anon-checklists-v1', JSON.stringify(ckState));
+    updateChecklists();
+  });
+  ckGrid.addEventListener('click', function(ev){
+    var btn = ev.target.closest ? ev.target.closest('[data-reset]') : null;
+    if (!btn) return;
+    var catId = btn.getAttribute('data-reset');
+    $$('input[data-cat="' + catId + '"]', ckGrid).forEach(function(b){
+      b.checked = false;
+      delete ckState[catId + ':' + b.getAttribute('data-idx')];
+    });
+    store.set('anon-checklists-v1', JSON.stringify(ckState));
+    updateChecklists();
+  });
+  updateChecklists();
+
+  /* ---------- quiz ---------- */
+  var QUIZ = [
+    {
+      q: '¿Cuánto tiempo de alimentos no perecederos sugiere tener la guía?',
+      options: ['Al menos 4 semanas (1 mes)', 'Al menos 6 meses', 'Solo lo que dure la crisis', 'Tres días'],
+      answer: 0,
+      why: 'La guía pide un mínimo de cuatro semanas de comida nutritiva que no necesite frío, cocción ni mucha agua. Como referencia, 20 kg de arroz alcanzan para unos 6 meses de una persona.'
+    },
+    {
+      q: 'Te agarra una estampida en una multitud. ¿Cómo te movés?',
+      options: ['En diagonal, con el flujo y hacia los bordes', 'En contra del flujo, abriéndote paso', 'Quieto en el centro', 'Saltando por encima de la gente'],
+      answer: 0,
+      why: 'La multitud se mueve como una corriente de océano: el centro va más rápido. Nunca vayas contra el flujo; movete en diagonal con la corriente hacia los bordes y evitá caer al piso.'
+    },
+    {
+      q: 'Si te atacan y necesitás que alguien venga a auxiliarte, ¿qué conviene gritar?',
+      options: ['¡Fuego!', '¡Ayuda!', '¡Socorro!', 'Nada, quedarte en silencio'],
+      answer: 0,
+      why: 'Según la guía, más gente reacciona al grito de «¡Fuego!» que al de «¡Ayuda!».'
+    },
+    {
+      q: 'Después de una exposición a un agente químico, ¿qué conviene hacer con los ojos?',
+      options: ['Enjuagarlos con suero fisiológico o agua limpia en abundancia', 'Frotarlos con fuerza', 'Aplicar vinagre', 'Cerrarlos y no hacer nada'],
+      answer: 0,
+      why: 'La guía recomienda enjuagar los ojos con suero fisiológico o agua fría limpia en abundancia y lavar también la piel expuesta. Si los síntomas son graves, buscá atención médica.'
+    },
+    {
+      q: '¿Qué elemento ayuda a que tu grupo te reconozca en una concentración?',
+      options: ['Un brazalete o pañuelo de color claro', 'Ropa de camuflaje', 'Un megáfono', 'Nada: hay que mezclarse'],
+      answer: 0,
+      why: 'La guía original proponía una banda blanca o verde para que tu grupo te reconozca. Hoy conviene un brazalete o pañuelo visible y evitar ropa de camuflaje.'
+    },
+    {
+      q: 'En un contexto de alta vigilancia, ¿para qué conviene NO usar el celular?',
+      options: ['Para coordinar acciones sensibles: pueden rastrearlo o monitorearlo', 'Para escuchar música', 'Para ahorrar batería', 'Para avisar a tu familia que estás bien'],
+      answer: 0,
+      why: 'La guía es tajante: en contextos de vigilancia no uses el móvil para coordinar acciones sensibles, porque puede ser rastreado y monitoreado.'
+    },
+    {
+      q: '¿Cuál de estas medidas protege mejor tu correo aunque alguien consiga tu contraseña?',
+      options: ['Activar la verificación en dos pasos (MFA)', 'Cambiar la contraseña todas las semanas', 'Usar la misma contraseña en todas las cuentas', 'Guardar las contraseñas en una nota del celular'],
+      answer: 0,
+      why: 'Con MFA, aunque te roben la contraseña, hace falta un segundo factor (app autenticadora, passkey o código) para entrar. CISA y NIST lo recomiendan junto con contraseñas largas, únicas y un gestor de contraseñas.'
+    },
+    {
+      q: 'Recibís una videollamada de un familiar que pide dinero urgente. ¿Qué hacés?',
+      options: ['Cortar y llamar al número que ya conocés para verificar', 'Transferir rápido: es tu familiar', 'Pasarle el código que te llega por SMS', 'Reenviar el video a tus contactos'],
+      answer: 0,
+      why: 'Las voces y los videos clonados con IA pueden sonar casi idénticos a una persona real (FBI IC3). Por eso se acuerda una palabra clave y se verifica por otro canal antes de pagar o compartir datos.'
+    }
+  ];
+
+  var quizForm = $('#quizForm');
+  var quizSubmit = $('#quizSubmit');
+  var quizResult = $('#quizResult');
+  var quizChecked = false;
+
+  quizForm.innerHTML = QUIZ.map(function(item, qi){
+    var opts = item.options.map(function(op, oi){
+      return '<label class="opt"><input type="radio" name="q' + qi + '" value="' + oi + '"><span>' + op + '</span></label>';
+    }).join('');
+    return '<fieldset class="q" data-q="' + qi + '">' +
+      '<legend><span class="qnum">' + (qi + 1) + '</span><span>' + item.q + '</span></legend>' +
+      '<div class="opts">' + opts + '</div>' +
+      '<p class="why" hidden></p>' +
+    '</fieldset>';
+  }).join('');
+
+  quizForm.addEventListener('submit', function(ev){ ev.preventDefault(); });
+  quizSubmit.addEventListener('click', function(ev){
+    ev.preventDefault();
+    if (quizChecked) {
+      quizForm.reset();
+      $$('.q', quizForm).forEach(function(fs){
+        $$('.opt', fs).forEach(function(o){ o.classList.remove('right', 'wrong'); });
+        var why = $('.why', fs);
+        if (why) { why.hidden = true; why.textContent = ''; }
+      });
+      quizResult.hidden = true;
+      quizSubmit.textContent = 'Comprobar respuestas';
+      quizChecked = false;
+      return;
+    }
+    var score = 0;
+    QUIZ.forEach(function(item, qi){
+      var fs = quizForm.querySelector('[data-q="' + qi + '"]');
+      var chosen = fs.querySelector('input[name="q' + qi + '"]:checked');
+      var labels = $$('.opt', fs);
+      labels.forEach(function(o){ o.classList.remove('right', 'wrong'); });
+      if (labels[item.answer]) labels[item.answer].classList.add('right');
+      if (chosen && parseInt(chosen.value, 10) === item.answer) {
+        score++;
+      } else if (chosen) {
+        var wrongLabel = chosen.closest ? chosen.closest('.opt') : null;
+        if (wrongLabel) wrongLabel.classList.add('wrong');
+      }
+      var why = $('.why', fs);
+      if (why) { why.textContent = item.why; why.hidden = false; }
+    });
+    quizResult.textContent = 'Resultado: ' + score + ' de ' + QUIZ.length + '. ' +
+      (score === QUIZ.length ? 'Perfecto: los consejos te quedaron claros.' :
+       score >= QUIZ.length / 2 ? 'Bien: repasá las respuestas marcadas en rosa.' :
+       'Te conviene releer la guía: mirá las explicaciones debajo de cada pregunta.');
+    quizResult.hidden = false;
+    quizSubmit.textContent = 'Reintentar';
+    quizChecked = true;
+  });
+
+  /* ---------- diario de supervivencia ---------- */
+  var DIARY_KEY = 'anon-diario-v1';
+  var diaryInput = $('#diaryInput');
+  var diaryList = $('#diaryList');
+  var diaryCount = $('#diaryCount');
+  var diaryEmpty = $('#diaryEmpty');
+  var diaryStatus = $('#diaryStatus');
+  var diaryPromptText = $('#diaryPromptText');
+  var diarySave = $('#diarySave');
+  var diaryPrompt = $('#diaryPrompt');
+  var diaryExport = $('#diaryExport');
+  var diaryClear = $('#diaryClear');
+  var diary = [];
+  try {
+    diary = JSON.parse(store.get(DIARY_KEY) || '[]');
+    if (!Array.isArray(diary)) diary = [];
+  } catch (e) { diary = []; }
+
+  var DIARY_PROMPTS = [
+    '¿Cómo me siento hoy y qué necesito?',
+    '¿Qué hice hoy que me ayudó a estar más tranquilo o tranquila?',
+    '¿Qué tres cosas tengo cerca que puedo agradecer?',
+    '¿Qué aprendí hoy que quiero recordar mañana?',
+    '¿A quién puedo escribirle o llamar hoy?',
+    '¿Qué actividad me gustaría retomar cuando todo esto pase?'
+  ];
+
+  function diaryFmt(iso) {
+    try {
+      return new Date(iso).toLocaleString('es-AR', { dateStyle: 'medium', timeStyle: 'short' });
+    } catch (e) { return iso; }
+  }
+  function saveDiary() { store.set(DIARY_KEY, JSON.stringify(diary)); }
+  function diarySetStatus(msg) {
+    if (!diaryStatus) return;
+    diaryStatus.textContent = msg;
+    window.clearTimeout(diarySetStatus._t);
+    diarySetStatus._t = window.setTimeout(function () { diaryStatus.textContent = ''; }, 3500);
+  }
+  function renderDiary() {
+    if (!diaryList) return;
+    diaryList.textContent = '';
+    var sorted = diary.slice().sort(function (a, b) { return String(b.at || '').localeCompare(String(a.at || '')); });
+    sorted.forEach(function (entry) {
+      var li = document.createElement('li');
+      li.className = 'diary-entry';
+      var meta = document.createElement('p');
+      meta.className = 'diary-meta';
+      meta.textContent = diaryFmt(entry.at);
+      var txt = document.createElement('p');
+      txt.className = 'diary-text';
+      txt.textContent = entry.text;
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'mini-btn';
+      del.textContent = 'Borrar';
+      del.setAttribute('data-del', entry.id);
+      li.appendChild(meta); li.appendChild(txt); li.appendChild(del);
+      diaryList.appendChild(li);
+    });
+    if (diaryCount) diaryCount.textContent = diary.length === 1 ? '1 entrada' : diary.length + ' entradas';
+    if (diaryEmpty) diaryEmpty.hidden = diary.length > 0;
+  }
+
+  if (diarySave && diaryInput) {
+    diarySave.addEventListener('click', function () {
+      var text = diaryInput.value.trim();
+      if (!text) { diarySetStatus('Escribí algo primero.'); diaryInput.focus(); return; }
+      diary.push({
+        id: String(Date.now()) + '-' + Math.random().toString(36).slice(2, 7),
+        at: new Date().toISOString(),
+        text: text
+      });
+      saveDiary();
+      renderDiary();
+      diaryInput.value = '';
+      diarySetStatus('Entrada guardada en este navegador.');
+    });
+    diaryInput.addEventListener('keydown', function (ev) {
+      if ((ev.ctrlKey || ev.metaKey) && ev.key === 'Enter') { diarySave.click(); }
+    });
+  }
+  if (diaryPrompt && diaryPromptText) {
+    diaryPrompt.addEventListener('click', function () {
+      var p = DIARY_PROMPTS[Math.floor(Math.random() * DIARY_PROMPTS.length)];
+      diaryPromptText.textContent = p;
+      diaryPromptText.hidden = false;
+      if (diaryInput) diaryInput.focus();
+    });
+  }
+  if (diaryList) {
+    diaryList.addEventListener('click', function (ev) {
+      var btn = ev.target.closest ? ev.target.closest('[data-del]') : null;
+      if (!btn) return;
+      var id = btn.getAttribute('data-del');
+      diary = diary.filter(function (e) { return e.id !== id; });
+      saveDiary();
+      renderDiary();
+      diarySetStatus('Entrada borrada.');
+    });
+  }
+  if (diaryClear) {
+    diaryClear.addEventListener('click', function () {
+      if (!diary.length) { diarySetStatus('No hay entradas para borrar.'); return; }
+      if (!window.confirm('¿Borrar todas las entradas del diario? Esta acción no se puede deshacer.')) return;
+      diary = [];
+      saveDiary();
+      renderDiary();
+      diarySetStatus('Diario vacío.');
+    });
+  }
+  if (diaryExport) {
+    diaryExport.addEventListener('click', function () {
+      if (!diary.length) { diarySetStatus('No hay entradas para exportar.'); return; }
+      var lines = ['DIARIO DE SUPERVIVENCIA', 'Exportado: ' + diaryFmt(new Date().toISOString()), ''];
+      diary.slice().sort(function (a, b) { return String(a.at || '').localeCompare(String(b.at || '')); }).forEach(function (e) {
+        lines.push('[' + diaryFmt(e.at) + ']');
+        lines.push(e.text);
+        lines.push('');
+      });
+      var blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'diario-de-supervivencia.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      diarySetStatus('Archivo exportado.');
+    });
+  }
+  renderDiary();
+
+  /* ---------- modo offline e instalación ---------- */
+  var installBtn = $('#installBtn');
+  var offlineStatus = $('#offlineStatus');
+  var deferredPrompt = null;
+  function updateOnlineStatus() {
+    if (!offlineStatus) return;
+    offlineStatus.textContent = navigator.onLine ? '' : 'Sin conexión: estás viendo la copia guardada.';
+  }
+  window.addEventListener('online', updateOnlineStatus);
+  window.addEventListener('offline', updateOnlineStatus);
+  updateOnlineStatus();
+  window.addEventListener('beforeinstallprompt', function (ev) {
+    ev.preventDefault();
+    deferredPrompt = ev;
+    if (installBtn) installBtn.hidden = false;
+  });
+  if (installBtn) {
+    installBtn.addEventListener('click', function () {
+      if (!deferredPrompt) { installBtn.hidden = true; return; }
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(function () {
+        deferredPrompt = null;
+        installBtn.hidden = true;
+      });
+    });
+  }
+  window.addEventListener('appinstalled', function () {
+    if (installBtn) installBtn.hidden = true;
+  });
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
+
+  /* ---------- volver arriba ---------- */
+  var toTop = $('#toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 520);
+  }, { passive: true });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
